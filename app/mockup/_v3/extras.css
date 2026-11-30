@@ -48,7 +48,8 @@
    The dark sheets read --black/--charcoal, so swapping the two tokens turns every dark section red; light sheets stay white with red text.
    WhatsApp buttons go white with red text, because green on red reads as Christmas. */
 .v3.v3-red { --black: #5e0000; --charcoal: #7a0000; --graphite: #9a1a1a; --mut: #f6dcd8; --dim: #e8b8b2; --line: rgba(255, 255, 255, 0.18); --wa: #ffffff; }
-.v3.v3-red .v3-hero-bg::after { background: radial-gradient(ellipse at 50% 45%, rgba(94, 0, 0, 0.58), rgba(94, 0, 0, 0.84) 70%), linear-gradient(to bottom, rgba(94, 0, 0, 0.6), transparent 30%, rgba(94, 0, 0, 0.92)); }
+/* hero photo keeps its own colours under the usual neutral shade; only the bottom edge fades into the red page (a red wash over the whole photo looked like a filter, 30 Nov) */
+.v3.v3-red .v3-hero-bg::after { background: linear-gradient(to bottom, transparent 68%, rgba(94, 0, 0, 0.96)), radial-gradient(ellipse at 50% 45%, rgba(10, 10, 10, 0.62), rgba(10, 10, 10, 0.82) 70%), linear-gradient(to bottom, rgba(10, 10, 10, 0.6), transparent 30%, rgba(10, 10, 10, 0.9)); }
 .v3.v3-red .v3-btn-wa, .v3.v3-red .v3-sizer-ask, .v3.v3-red .v3-cta-btn.is-wa, .v3.v3-red .v2-float, .v3.v3-red .v2-phonebar-wa { background: #fff; color: #7a0000; }
 .v3.v3-red .v3-btn-line { background: rgba(94, 0, 0, 0.3); }
 @media (hover: hover) and (pointer: fine) { .v3.v3-red .v3-btn-wa:hover, .v3.v3-red .v3-sizer-ask:hover, .v3.v3-red .v3-cta-btn.is-wa:hover, .v3.v3-red .v2-float:hover { background: #ffe9e6; } }
