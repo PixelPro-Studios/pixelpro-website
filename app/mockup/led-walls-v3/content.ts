@@ -110,7 +110,7 @@ export const c: ServiceV2Content = {
   buyers: {
     title: "Built around your kind of event",
     items: [
-      { tab: "Corporate", who: "Corporate Events", events: "Dinner and dances, conferences", copy: "From dinner and dances and corporate town halls to annual celebrations and conferences, we provide professional LED displays and integrated AV solutions to deliver polished, engaging event experiences.", links: [{ label: "Dinner and dance AV", href: "" }, { label: "CNY event AV", href: "" }] },
+      { tab: "Corporate", who: "Corporate Events", events: "Dinner and dances, conferences", copy: "From dinner and dances and corporate town halls to annual celebrations and conferences, we provide professional LED displays and integrated AV solutions to deliver polished, engaging event experiences.", links: [{ label: "Dinner and dance AV", href: "" }, { label: "CNY event AV", href: "/events/cny-event-av/" }] },
       { tab: "Schools", who: "Schools & Educational Institutions", events: "Graduations, speech days", copy: "Supporting graduations, speech days, performances and school celebrations with reliable LED wall, audio and lighting solutions. Experienced in educational events and familiar with institutional procurement requirements.", links: [{ label: "School sound system rental", href: "" }] },
       { tab: "Government", who: "Government & Community Events", events: "National celebrations, public screenings", copy: "Supporting national celebrations, community programmes and public events with professional LED displays and technical production services. GeBIZ registered and bizSAFE Level 3 certified.", links: [{ label: "Our charity promotion", href: "/promotions/promotion-charity-singapore-led-walls-event/" }] },
       { tab: "Brands", who: "Brand Activations & Roadshows", events: "Mall roadshows, retail activations", copy: "Create engaging brand experiences with vibrant LED displays for product launches, exhibitions, retail activations and promotional roadshows. Customisable screen configurations help maximise visibility and audience engagement.", links: [{ label: "Roadshow LED screen", href: "" }] },
@@ -124,7 +124,7 @@ export const c: ServiceV2Content = {
       "LED walls deliver bright, vibrant visuals and are particularly effective for large stages, high-ambient-light environments and outdoor events. Projectors remain a practical and cost-effective alternative for smaller events and venues with controlled lighting.",
       "As a provider of both solutions, PixelPro Studios can recommend the most suitable display system for your event.",
     ],
-    link: { label: "Projector and screen rental", href: "/services/av-systems/" },
+    link: { label: "Projector and screen rental", href: "/services/projector-rental/" },
   },
   steps: {
     title: "Our Process: From Enquiry to Event Execution",

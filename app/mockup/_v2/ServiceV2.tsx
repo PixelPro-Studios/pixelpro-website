@@ -40,6 +40,7 @@ export type ServiceV2Content = {
   subhead?: string; // line under the H1
   intro2?: string; // second hero paragraph
   tagline?: string; // short line under the hero text
+  theme?: "red"; // red and white instead of black: the CNY page (Jovin, 30 Nov). Styles in _v3/extras.css (.v3-red)
   why?: { title: string; items: { title: string; copy: string }[] };
   story?: { title: string; paragraphs: string[] };
   services?: { title: string; intro?: string; items: { title: string; copy: string; href: string; img?: string; alt?: string; small?: boolean }[] };
