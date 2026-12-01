@@ -3,7 +3,7 @@
 import { Speaker, Camera, Video, Mic2, ChevronRight, Download, PanelsTopLeft } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import posthog from "posthog-js";
+import { track } from "@/lib/analytics";
 
 const services = [
   {
@@ -38,11 +38,14 @@ const services = [
   },
 ];
 
-export default function Services() {
+export default function Services({ eyebrow }: { eyebrow?: string } = {}) {
   return (
     <section className="pt-32 pb-12 bg-transparent px-4 md:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col items-center text-center mb-10 gap-6">
+            {eyebrow && (
+              <h1 className="font-sans text-sm md:text-base uppercase tracking-[0.2em] text-brand-off-white/60">{eyebrow}</h1>
+            )}
             <h2 className="text-5xl md:text-7xl font-display text-brand-off-white">What we offer.</h2>
           <p className="text-brand-off-white/90 max-w-2xl font-sans text-lg md:text-xl leading-relaxed">
             Comprehensive media solutions tailored to your unique requirements.
@@ -60,7 +63,7 @@ export default function Services() {
               <Link
                 href={service.href}
                 className="group relative h-full overflow-hidden bg-gradient-to-br from-brand-charcoal/100 to-brand-black/40 p-8 md:p-10 rounded-2xl border border-white/10 hover:border-brand-silver/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(192,192,192,0.1)] hover:-translate-y-1 cursor-pointer block"
-                onClick={() => posthog.capture('service_card_clicked', { service: service.title, href: service.href })}
+                onClick={() => track('service_card_clicked', { service: service.title, href: service.href })}
               >
                 {/* Arrow Icon - Top Right */}
                 <div className="absolute top-6 right-6 text-brand-silver/40 group-hover:text-brand-silver group-hover:translate-x-1 transition-all duration-300">
@@ -85,13 +88,13 @@ export default function Services() {
 
         <div className="flex justify-center mt-12 md:mt-16">
           <motion.a
-            href="/services/deck"
+            href="/services/deck/"
             target="_blank"
             rel="noopener noreferrer"
             whileTap={{ scale: 0.97 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
             className="inline-flex items-center gap-3 px-8 py-4 rounded-md bg-brand-silver text-brand-black font-sans font-semibold text-base md:text-lg hover:bg-brand-platinum transition-colors duration-300 shadow-[0_0_30px_rgba(192,192,192,0.15)]"
-            onClick={() => posthog.capture('services_deck_downloaded')}
+            onClick={() => track('services_deck_downloaded')}
           >
             <Download className="w-5 h-5" />
             Download our services deck

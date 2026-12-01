@@ -1,36 +1,29 @@
 "use client";
-// MOCKUP by Rankr (25 Nov 2026). Services hub (/services) in "Design 2". What a visitor sees after clicking "Services" in the menu.
+// Services hub (/services) in "Design 2", live since 25 Nov 2026 (Jovin approved). Built by Rankr.
 // Card text: Jovin's own service copy from the home page tabs (WhatsApp, 23 Nov), headline + first sentence, word for word.
 // Staging is ours in his style (live on the home page since 24 Nov). FAQs: the live /services FAQs, with "one-stop" (Lukas's banned
-// words) and "teardown" wording fixed. Links go to the Design 2 page where one exists, otherwise to the current live page.
+// words) and "teardown" wording fixed. Links go to live pages only: sound, stage, lighting and projector go to AV rental until their own pages are live.
 import Image from "next/image";
 import Link from "next/link";
 import { allReviews, waLink } from "../_v2/data";
 import { Accordion, ArrowLink, Badge, FloatingWa, Stars, WaComposer, WaIcon, goTo, useReveal } from "../_v3/parts";
+import { FAQS } from "./faqs";
 import "./services.css";
 
 const WA = waLink("Hi PixelPro, I'd like a quote for an event (from your services page).\nDate: \nVenue: \nEvent name & type: \nNumber of guests: \nWhat I need: \nIndoor or outdoor: ");
 
 // Card = service name (largest) + one short line to make them click. Lines from the product bible and the voice guide.
 const SERVICES = [
-  { name: "LED Wall Rental", p: "Bright indoor and outdoor LED walls, with our technicians on standby throughout your event.", img: "/portfolio-jobs/led-wall-rental_ndp-marina-barrage-flag-led-wall.webp", alt: "PixelPro outdoor LED wall at the National Day 2026 celebrations at Marina Barrage", href: "/mockup/led-walls-v3/" },
-  { name: "Sound System Rental", p: "Clear sound for every speech and performance, set up and sound-checked by our engineers.", img: "/portfolio-av-audio/pixelpro-studios-sound-system-rental-singapore-1.jpg", alt: "PixelPro sound system set up for an event", href: "/mockup/sound-system-rental-v3/" },
-  { name: "Stage Rental", p: "A stable stage for your speakers and performers, sized and built around your programme.", img: "/portfolio-jobs/stage-rental_caregiving-week-mall-stage.webp", alt: "PixelPro modular stage with skirting at a community event in a mall", href: "/mockup/stage-rental-v3/" },
-  { name: "Stage Lighting", p: "Lighting that sets the mood and puts your performers in the spotlight.", img: "/services-av-lighting/pixelpro-studios-stage-lighting-singapore.jpg", alt: "PixelPro stage lighting at an event", href: "/mockup/av-systems-v3/" },
-  { name: "Projector Rental", p: "Projectors and screens for presentations, seminars and screenings, set up and tested for you.", img: "/portfolio-jobs/projector-rental_movie-screening-crowd.webp", alt: "Crowd watching a PixelPro projection screen at an outdoor screening", href: "/mockup/projector-rental-v3/" },
+  { name: "LED Wall Rental", p: "Bright indoor and outdoor LED walls, with our technicians on standby throughout your event.", img: "/portfolio-jobs/led-wall-rental_ndp-marina-barrage-flag-led-wall.webp", alt: "PixelPro outdoor LED wall at the National Day 2026 celebrations at Marina Barrage", href: "/services/led-walls/" },
+  { name: "Sound System Rental", p: "Clear sound for every speech and performance, set up and sound-checked by our engineers.", img: "/portfolio-av-audio/pixelpro-studios-sound-system-rental-singapore-1.jpg", alt: "PixelPro sound system set up for an event", href: "/services/sound-system-rental/" },
+  { name: "Stage Rental", p: "A stable stage for your speakers and performers, sized and built around your programme.", img: "/portfolio-jobs/stage-rental_caregiving-week-mall-stage.webp", alt: "PixelPro modular stage with skirting at a community event in a mall", href: "/services/stage-rental/" },
+  { name: "Stage Lighting", p: "Lighting that sets the mood and puts your performers in the spotlight.", img: "/services-av-lighting/pixelpro-studios-stage-lighting-singapore.jpg", alt: "PixelPro stage lighting at an event", href: "/services/av-systems/" },
+  { name: "Projector Rental", p: "Projectors and screens for presentations, seminars and screenings, set up and tested for you.", img: "/portfolio-jobs/projector-rental_movie-screening-crowd.webp", alt: "Crowd watching a PixelPro projection screen at an outdoor screening", href: "/services/projector-rental/" },
   { name: "Event Photography", p: "Key moments and candid shots of your event, with same-day selections on request.", img: "/portfolio-jobs/event-photography_guest-of-honour-eye-dotting.webp", alt: "Guest of honour at an eye-dotting ceremony, photographed by PixelPro", href: "/services/photography/" },
   { name: "Event Videography", p: "Highlight films and social clips of your event, with same-day edits on request.", img: "/services-video/pixelpro-studios-videography-services-singapore.jpg", alt: "PixelPro videographer filming an event", href: "/services/videography/" },
   { name: "Entertainment & Talent", p: "Emcees, DJs and live bands, coordinated with our AV team on the day.", img: "/services-talent/pixelpro-studios-talent-and-entertainment-singapore.jpg", alt: "Performers on stage at an event supported by PixelPro", href: "/services/talent/" },
 ];
 
-const FAQS = [
-  { q: "What services does PixelPro Studios offer?", a: "LED walls, sound systems, stages, lighting, projectors and screens, event photography, videography, and entertainment and talent, for events of any scale across Singapore." },
-  { q: "Can we book multiple services for one event?", a: "Yes. Our AV team takes care of everything from LED walls and staging to sound, so there's just one team to liaise with, one quotation and one payment to settle. A dedicated technical lead oversees every setup, so you can focus on your event.", link: { label: "AV rental", href: "/mockup/av-systems-v3/" } },
-  { q: "Do you cover events across Singapore?", a: "Yes. We support corporate events, schools, government agencies and community organisations island-wide, with crew and equipment sized to your venue and programme." },
-  { q: "Are you a GeBIZ registered supplier?", a: "Yes. We are a GeBIZ-registered vendor listed on GeBIZ Mall, and we support purchases through GeBIZ and SAP Ariba, as well as e-invoicing." },
-  { q: "How do I get a quote or start planning?", a: "Give us a call or drop us a WhatsApp message! Our WhatsApp is available 24/7, and we'll get back to you as soon as we can. You can also download our services deck for an overview.", link: { label: "Download our services deck", href: "/services/deck" } },
-  { q: "Do you provide on-site crew and technical support?", a: "Yes. Our team handles delivery, setup and testing, and the tear-down after your event. Where on-site technical support is included, our crew also runs the systems during your programme." },
-];
 
 export default function ServicesV3() {
   useReveal();

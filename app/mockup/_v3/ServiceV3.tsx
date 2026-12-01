@@ -21,7 +21,7 @@ export default function ServiceV3({ c }: { c: ServiceV2Content }) {
   const reviews = c.reviews.map((n) => allReviews.find((r) => r.who === n)).filter((r): r is (typeof allReviews)[number] => Boolean(r));
 
   return (
-    <main className="v3">
+    <main className={c.theme === "red" ? "v3 v3-red" : "v3"}>
       <FloatingWa wa={c.wa} endId="quote" />
 
       {/* 1. Hero: the service photo as a dim backdrop, text centred */}
@@ -529,11 +529,18 @@ function Buyers({ b, tone }: { b: ServiceV2Content["buyers"]; tone: string }) {
             </div>
             {cur.links.length > 0 && (
               <div className="v3-links">
-                {cur.links.map((l) => (
-                  <ArrowLink key={l.href} href={l.href}>
-                    {l.label}
-                  </ArrowLink>
-                ))}
+                {/* href "" = that page is not live yet: show the words, no link */}
+                {cur.links.map((l) =>
+                  l.href ? (
+                    <ArrowLink key={l.label} href={l.href}>
+                      {l.label}
+                    </ArrowLink>
+                  ) : (
+                    <span key={l.label} className="v3-alink">
+                      <span>{l.label}</span>
+                    </span>
+                  ),
+                )}
               </div>
             )}
           </div>

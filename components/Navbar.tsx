@@ -5,20 +5,19 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import posthog from "posthog-js";
+import { track } from "@/lib/analytics";
 
 // MOCKUP by Rankr (25 Nov 2026): on review pages (/mockup/...) the menu opens the Design 2 mockup of a page where one exists.
 // Real pages are not affected.
 const MOCKUP_LINKS: Record<string, string> = { "/services": "/mockup/services-v3/" };
 
 const navLinks = [
-  { name: "Portfolio", href: "/portfolio" },
   { name: "Services", href: "/services" },
-  { name: "About", href: "/about" },
-  { name: "Blog", href: "/blog" },
+  { name: "Our Work", href: "/portfolio" },
+  { name: "About Us", href: "/about" },
   { name: "Promotions", href: "/promotions" },
-  { name: "Contact", href: "/contact" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contact Us", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -174,7 +173,7 @@ export default function Navbar() {
                               href={onMockup ? (MOCKUP_LINKS[link.href] ?? link.href) : link.href}
                               onClick={() => {
                                 toggleMenu();
-                                posthog.capture('nav_link_clicked', { link_name: link.name, href: link.href });
+                                track('nav_link_clicked', { link_name: link.name, href: link.href });
                               }}
                               className="text-2xl md:text-3xl font-montserrat font-medium text-brand-off-white transition-all duration-300 block w-fit cursor-pointer
                                          hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-white hover:via-brand-silver hover:to-white

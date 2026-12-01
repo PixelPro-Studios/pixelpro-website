@@ -9,6 +9,8 @@ export type PromotionMeta = {
   slug: string;
   title: string;
   description: string;
+  metaTitle?: string;
+  metaDescription?: string;
   date: string;
   author: string;
   image?: string;
@@ -66,6 +68,8 @@ export function getPromotionBySlug(slug: string): Promotion {
     slug,
     title: data.title as string,
     description: data.description as string,
+    metaTitle: typeof data.metaTitle === "string" ? data.metaTitle : undefined,
+    metaDescription: typeof data.metaDescription === "string" ? data.metaDescription : undefined,
     date: data.date as string,
     author: data.author as string,
     image: typeof data.image === "string" ? data.image : undefined,
@@ -75,7 +79,36 @@ export function getPromotionBySlug(slug: string): Promotion {
   };
 }
 
+// Promotions built as their own page instead of an MDX file. They are listed on /promotions and in the sitemap
+// like the MDX ones, but getPromotionSlugs() leaves them out, so app/promotions/[slug] never builds them.
+const PAGE_PROMOTIONS: PromotionMeta[] = [
+  {
+    slug: "christmas-av-packages-singapore",
+    title: "Christmas 2026 Promotion",
+    description: "Sound and lighting packages from S$888, plus 10% off additional AV rentals. Promotion ends 31 December 2026.",
+    date: "2026-11-25",
+    author: "PixelPro Studios",
+    image: "/promotions/christmas-2026-promotion.webp",
+    imageAlt: "Christmas 2026 Promotion by PixelPro Studios: from $888 plus 10% off additional AV rentals",
+    relatedServices: [],
+  },
+  {
+    slug: "festive-av-packages-singapore",
+    title: "Chinese New Year 2027 Promotion",
+    description: "Make your company's Chinese New Year celebration an occasion to remember with professional sound and lighting solutions. Promotion ends 28 February 2027.",
+    date: "2026-11-24",
+    author: "PixelPro Studios",
+    image: "/promotions/cny-2027-promotion.webp",
+    imageAlt: "Chinese New Year 2027 Promotion by PixelPro Studios: from $888 plus 10% off additional AV rentals",
+    relatedServices: [],
+  },
+];
+
 export function getAllPromotions(): PromotionMeta[] {
+  return [...PAGE_PROMOTIONS, ...getMdxPromotions()].sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+function getMdxPromotions(): PromotionMeta[] {
   return getPromotionSlugs()
     .map((slug) => {
       const promotion = getPromotionBySlug(slug);
@@ -89,6 +122,5 @@ export function getAllPromotions(): PromotionMeta[] {
         imageAlt: promotion.imageAlt,
         relatedServices: promotion.relatedServices,
       };
-    })
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    });
 }

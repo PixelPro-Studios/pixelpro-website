@@ -1,3 +1,4 @@
+// Live since 30 Nov 2026 (Jovin, WhatsApp 7:04 PM: "all good to publish"). Links to pages not live yet are "" (shown as words); add them back when those pages go live.
 // MOCKUP by Rankr (18 Nov 2026, reworked 26 Nov). Chinese New Year event page, Design 2 (./page.tsx).
 // 26 Nov: laid out like the LED and AV pages Jovin approved on 25 Nov, so his "same feedback as LED Wall Rental" applies up front
 // (subhead + two intro lines, Why choose, a write-up per project, Complete ... & Technical Support, support block, Our Process
@@ -37,6 +38,7 @@ const CNY_PROJECTS: Project[] = [
 export const c: ServiceV2Content = {
   wa: waLink("Hi PixelPro, I'd like a quote for our Chinese New Year event (from your CNY event AV page).\nDate: \nVenue: \nEvent name & type: \nNumber of rental days: \nNumber of guests: \nLED wall, stage or lighting needed: \nPackage (if any): "),
   eyebrow: "Chinese New Year event AV · Singapore",
+  theme: "red", // red and white instead of black (Jovin, 30 Nov)
   h1: "Chinese New Year Event AV in Singapore",
   subhead: "Professional Sound, LED Walls & Lighting for Your CNY Celebration",
   intro: "Chinese New Year event AV for your company dinner, lo hei or spring reception: sound for the toast and speeches, an LED wall for the lucky draw, and a stage for performances, set up and run by our team.",
@@ -84,10 +86,10 @@ export const c: ServiceV2Content = {
   buyers: {
     title: "Planned around your celebration",
     items: [
-      { tab: "Company dinner", who: "Company CNY Dinners", events: "Reunion dinners, annual dinners", copy: "A long programme in one room: the guest of honour's speech, the lo hei, performances, dinner, then the lucky draw. We plan the sound, LED wall and stage around your run sheet and stay until the last prize is drawn.", links: [{ label: "LED wall rental", href: "/mockup/led-walls-v3/" }, { label: "Stage rental", href: "/mockup/stage-rental-v3/" }] },
+      { tab: "Company dinner", who: "Company CNY Dinners", events: "Reunion dinners, annual dinners", copy: "A long programme in one room: the guest of honour's speech, the lo hei, performances, dinner, then the lucky draw. We plan the sound, LED wall and stage around your run sheet and stay until the last prize is drawn.", links: [{ label: "LED wall rental", href: "/services/led-walls/" }, { label: "Stage rental", href: "/services/stage-rental/" }] },
       { tab: "Lo hei", who: "Lo Hei Lunches", events: "Office lo hei, team lunches", copy: "Wireless mics for the emcee and the toast leader, and speakers placed so every table hears the toast, not just the front. Our Festive Essentials package covers most office lo hei sessions.", links: [{ label: "Our CNY promotion", href: "/promotions/festive-av-packages-singapore/" }] },
-      { tab: "Spring reception", who: "Spring Receptions", events: "Client and community receptions", copy: "Background music, your welcome slides on the LED wall or a projector screen, and a mic for the welcome address, all set up and tested before guests arrive.", links: [{ label: "Projector rental", href: "/mockup/projector-rental-v3/" }] },
-      { tab: "Performances", who: "Chinese Performances", events: "Orchestras, ensembles, lion dance", copy: "Mics for singers and musicians, stage lighting, and a stage so the back tables can see. A live band needs more inputs, so tell us early.", links: [{ label: "Sound system rental", href: "/mockup/sound-system-rental-v3/" }] },
+      { tab: "Spring reception", who: "Spring Receptions", events: "Client and community receptions", copy: "Background music, your welcome slides on the LED wall or a projector screen, and a mic for the welcome address, all set up and tested before guests arrive.", links: [{ label: "Projector rental", href: "/services/projector-rental/" }] },
+      { tab: "Performances", who: "Chinese Performances", events: "Orchestras, ensembles, lion dance", copy: "Mics for singers and musicians, stage lighting, and a stage so the back tables can see. A live band needs more inputs, so tell us early.", links: [{ label: "Sound system rental", href: "/services/sound-system-rental/" }] },
     ],
   },
   steps: {

@@ -19,6 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services", changeFrequency: "monthly", priority: 0.9 },
     { path: "/services/av-systems", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/led-walls", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/services/sound-system-rental", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/services/stage-rental", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/services/projector-rental", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/events/cny-event-av", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/photography", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/videography", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/talent", changeFrequency: "monthly", priority: 0.8 },
@@ -33,7 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((route) => ({
       url: absoluteUrl(route.path),
-      lastModified: new Date(),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),

@@ -1,11 +1,10 @@
 "use client";
-// MOCKUP by Rankr (17 Nov 2026). Home page, "Design 2": layout and motion patterns from voltade.com, PixelPro colours.
+// PixelPro home page, live from 24 Nov 2026 (rendered by app/page.tsx). "Design 2": layout and motion patterns from voltade.com, PixelPro colours.
 // Same facts and copy as Design 1 (home-v2): services from components/ServicesSection.tsx, events from Jovin's write-ups,
 // review excerpts never reworded. No guarantee, no "one-stop", client names left out (writing rules).
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import HeroPixelSpotlight from "@/components/HeroPixelSpotlight";
-import { LOGOS } from "@/components/LogoSection";
 import { allReviews, waLink } from "../_v2/data";
 import { Accordion, Arrow, ArrowLink, Badge, FloatingWa, PeekCarousel, type PeekItem, StripGallery, WaComposer, Stars, WaIcon, reduced, useInView, useReveal } from "../_v3/parts";
 
@@ -17,12 +16,12 @@ const SERVICES = [
   /* Copy: Jovin's own text (WhatsApp, 23 Nov 5:02-5:10 pm), word for word, except Lukas's banned words:
      "seamless setup" -> "professional setup", "seamless coordination" -> "smooth coordination".
      Staging tab: Jovin asked to add it; the text is ours in his style, for him to check. */
-  { tab: "LED walls", pre: "Stunning LED Displays That ", hl: "Bring Your Event to Life", post: ".", foot: ["Transform any event space with vibrant, high-resolution indoor and outdoor LED walls, customised to suit your venue and event requirements.", "From corporate conferences and exhibitions to concerts and large-scale celebrations, we provide complete LED wall solutions, including installation, content display management and dedicated technical support throughout your event."], img: "/portfolio-jobs/led-wall-rental_ndp-marina-barrage-flag-led-wall.webp", href: "/mockup/led-walls-v3", cta: "LED wall rental" }, /* photo: PUB NDP LED wall at Marina Barrage (Jovin, 24 Nov: the old banquet photo showed the venue's own wall) */
+  { tab: "LED walls", pre: "Stunning LED Displays That ", hl: "Bring Your Event to Life", post: ".", foot: ["Transform any event space with vibrant, high-resolution indoor and outdoor LED walls, customised to suit your venue and event requirements.", "From corporate conferences and exhibitions to concerts and large-scale celebrations, we provide complete LED wall solutions, including installation, content display management and dedicated technical support throughout your event."], img: "/portfolio-jobs/led-wall-rental_ndp-marina-barrage-flag-led-wall.webp", href: "/services/led-walls", cta: "LED wall rental" }, /* photo: PUB NDP LED wall at Marina Barrage (Jovin, 24 Nov: the old banquet photo showed the venue's own wall) */
   /* Sound, lighting and projection are three tabs, each with its own button (Jovin, 19 Nov) */
-  { tab: "Sound", pre: "", hl: "Crystal-Clear Sound", post: " for Every Occasion.", foot: ["Deliver exceptional audio experiences with professional sound systems tailored to your event's scale, venue and requirements.", "From corporate presentations and conferences to live performances and outdoor events, we provide quality speakers, microphones, digital mixing systems and experienced sound engineers to ensure every word and performance is heard clearly."], img: "/portfolio-av-audio/pixelpro-studios-sound-system-rental-singapore-1.jpg", href: "/mockup/sound-system-rental", cta: "Sound system rental" },
-  { tab: "Lighting", pre: "Set the Mood. ", hl: "Illuminate Every Moment", post: ".", foot: ["Elevate your event with professional lighting solutions designed to create atmosphere, enhance performances and captivate your audience.", "From elegant stage washes and ambient lighting to dynamic moving heads and synchronised lighting effects, our team delivers tailored lighting setups for corporate events, concerts, performances and celebrations."], img: "/services-av-lighting/pixelpro-studios-stage-lighting-singapore.jpg", href: "/mockup/av-systems", cta: "Audio visual systems" },
-  { tab: "Projection", pre: "", hl: "Clear, Brilliant Visuals", post: " for Every Presentation.", foot: ["Make every presentation, video and visual count with professional projection solutions tailored to your venue.", "Whether it's a corporate seminar, conference, exhibition or community event, we provide high-quality projectors, projection screens, professional setup and technical support for a smooth viewing experience."], img: "/portfolio-jobs/projector-rental_movie-screening-crowd.webp", href: "/mockup/projector-rental", cta: "Projector rental" },
-  { tab: "Staging", pre: "Solid Stages, ", hl: "Built Around Your Event", post: ".", foot: ["Give your speakers and performers a stable, professional platform with modular stage rental.", "We plan the stage size and height with you, set it up with skirting and steps, and handle the tear-down after your event."], img: "/portfolio-jobs/stage-rental_caregiving-week-mall-stage.webp", href: "/mockup/stage-rental-v3", cta: "Stage rental" }, /* photo: CWA Caregiving Week stage (Jovin, 24 Nov) */
+  { tab: "Sound", pre: "", hl: "Crystal-Clear Sound", post: " for Every Occasion.", foot: ["Deliver exceptional audio experiences with professional sound systems tailored to your event's scale, venue and requirements.", "From corporate presentations and conferences to live performances and outdoor events, we provide quality speakers, microphones, digital mixing systems and experienced sound engineers to ensure every word and performance is heard clearly."], img: "/portfolio-av-audio/pixelpro-studios-sound-system-rental-singapore-1.jpg", href: "/services/sound-system-rental", cta: "Audio visual systems" },
+  { tab: "Lighting", pre: "Set the Mood. ", hl: "Illuminate Every Moment", post: ".", foot: ["Elevate your event with professional lighting solutions designed to create atmosphere, enhance performances and captivate your audience.", "From elegant stage washes and ambient lighting to dynamic moving heads and synchronised lighting effects, our team delivers tailored lighting setups for corporate events, concerts, performances and celebrations."], img: "/services-av-lighting/pixelpro-studios-stage-lighting-singapore.jpg", href: "/services/av-systems", cta: "Audio visual systems" },
+  { tab: "Projection", pre: "", hl: "Clear, Brilliant Visuals", post: " for Every Presentation.", foot: ["Make every presentation, video and visual count with professional projection solutions tailored to your venue.", "Whether it's a corporate seminar, conference, exhibition or community event, we provide high-quality projectors, projection screens, professional setup and technical support for a smooth viewing experience."], img: "/portfolio-jobs/projector-rental_movie-screening-crowd.webp", href: "/services/projector-rental", cta: "Audio visual systems" },
+  { tab: "Staging", pre: "Solid Stages, ", hl: "Built Around Your Event", post: ".", foot: ["Give your speakers and performers a stable, professional platform with modular stage rental.", "We plan the stage size and height with you, set it up with skirting and steps, and handle the tear-down after your event."], img: "/portfolio-jobs/stage-rental_caregiving-week-mall-stage.webp", href: "/services/stage-rental", cta: "Audio visual systems" }, /* photo: CWA Caregiving Week stage (Jovin, 24 Nov) */
   /* Photo changed (Jovin, 23 Nov): a real event photo by PixelPro (Drive "Sino Elite Dragonboating", eye-dotting ceremony), top cropped */
   { tab: "Photography", pre: "Capturing ", hl: "Moments That Matter", post: ".", foot: ["Preserve the highlights of your event with professional photography that tells your story.", "From corporate functions and conferences to award ceremonies and celebrations, our photographers capture key moments, candid interactions, VIP engagements and memorable experiences with creativity and attention to detail.", "Same-day photo selections can also be arranged upon request."], img: "/portfolio-jobs/event-photography_guest-of-honour-eye-dotting.webp", href: "/services/photography", cta: "Photography" },
   { tab: "Videography", pre: "Your Event. Your Story. ", hl: "Beautifully Captured", post: ".", foot: ["Bring your event to life beyond the occasion with professional videography and video production services.", "From multi-camera event coverage and cinematic highlights to promotional videos and social media reels, our team captures and transforms memorable moments into compelling visual content.", "Same-day edits and customised video deliverables are available upon request."], img: "/services-video/pixelpro-studios-videography-services-singapore.jpg", href: "/services/videography", cta: "Videography" },
@@ -108,89 +107,6 @@ const EVENTS = [
   { title: "Junior college orientation at a fountain plaza", meta: "School · Outdoor", gear: ["8 outdoor speakers", "Generator and power", "Permits and LEW handled"], img: J + "school-sound-system-rental_outdoor-orientation-speakers.webp", alt: "Outdoor speakers set up for a school orientation" },
   { title: "Community club music night", meta: "Community · Club hall", gear: ["Two 120-inch screens", "Live band sound", "Projectors"], img: J + "sound-system-rental_community-club-hall-full-house.webp", alt: "Full community club hall with PixelPro screens and speakers" },
 ];
-/* ---------- 3. client logos: white circles that drift along a wave; drag to move them ---------- */
-function LogoWave() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const x = useRef(0);
-  const dragging = useRef<{ startX: number; startOffset: number } | null>(null);
-  const place = useCallback(() => {
-    const t = track.current;
-    const w = wrap.current;
-    if (!t || !w) return;
-    const half = t.scrollWidth / 2;
-    if (half > 0) x.current = ((x.current % half) + half) % half;
-    t.style.transform = `translate3d(${-x.current}px,0,0)`;
-    const vw = w.clientWidth;
-    const kids = t.children;
-    const size = (kids[0] as HTMLElement)?.offsetWidth ?? 120;
-    const amp = size * 0.2;
-    const wavelength = Math.max(vw * 0.9, 700);
-    for (let k = 0; k < kids.length; k++) {
-      const el = kids[k] as HTMLElement;
-      const cx = el.offsetLeft + size / 2 - x.current; // centre on screen
-      if (cx < -size || cx > vw + size) continue;
-      el.style.transform = `translate3d(0,${(Math.sin((cx / wavelength) * Math.PI * 2) * amp).toFixed(2)}px,0)`;
-    }
-  }, []);
-  useEffect(() => {
-    const w = wrap.current;
-    if (!w) return;
-    place();
-    let raf = 0;
-    let last = 0;
-    let visible = false;
-    const still = reduced();
-    const tick = (now: number) => {
-      const dt = last ? Math.min(now - last, 50) : 16;
-      last = now;
-      if (!dragging.current && !still) x.current += (dt / 1000) * 36; // 36 px per second
-      place();
-      if (visible) raf = requestAnimationFrame(tick);
-    };
-    const o = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      cancelAnimationFrame(raf);
-      last = 0;
-      if (visible) raf = requestAnimationFrame(tick);
-    });
-    o.observe(w);
-    window.addEventListener("resize", place);
-    return () => {
-      o.disconnect();
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", place);
-    };
-  }, [place]);
-  const loop = [...LOGOS, ...LOGOS];
-  return (
-    <div
-      ref={wrap}
-      className="v3-wave"
-      onPointerDown={(e) => {
-        dragging.current = { startX: e.clientX, startOffset: x.current };
-        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-      }}
-      onPointerMove={(e) => {
-        if (!dragging.current) return;
-        x.current = dragging.current.startOffset - (e.clientX - dragging.current.startX);
-        place();
-      }}
-      onPointerUp={() => (dragging.current = null)}
-      onPointerCancel={() => (dragging.current = null)}
-    >
-      <div ref={track} className="v3-wave-track">
-        {loop.map((logo, k) => (
-          <div key={`${logo.file}-${k}`} className="v3-circle" aria-hidden={k >= LOGOS.length}>
-            <div className="v3-circle-in">
-              <Image src={`/client_logos/${logo.file}`} alt={k < LOGOS.length ? logo.alt : ""} fill sizes="120px" draggable={false} />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /* ---------- 4. why card ---------- */
 const WHY = [
@@ -296,9 +212,9 @@ function IgEmbed() {
 
 /* Promotions: shown in the strip gallery. `meta` is the small white label on the open card. */
 const PROMOS: PeekItem[] = [
-  /* Jovin's three promotion artworks (25 Nov, zip "PPS Promotion Website Image"); each card opens its promotion page */
-  { art: true, bg: "#7d1b18", meta: "Christmas promotion", title: "Christmas 2026 Promotion", cta: "Explore Festive Packages", href: "/mockup/christmas-packages/", gear: [], img: "/promotions/christmas-2026-promotion.webp", alt: "Christmas 2026 Promotion: from $888 plus 10% off additional AV rentals" },
-  { art: true, bg: "#7a0000", meta: "Chinese New Year promotion", title: "Chinese New Year 2027 Promotion", cta: "Explore Festive Packages", href: "/mockup/festive-packages/", gear: [], img: "/promotions/cny-2027-promotion.webp", alt: "Chinese New Year 2027 Promotion: from $888 plus 10% off additional AV rentals" },
+  /* Jovin's three promotion artworks (25 Nov); each card opens its promotion page */
+  { art: true, bg: "#7d1b18", meta: "Christmas promotion", title: "Christmas 2026 Promotion", cta: "Explore Festive Packages", href: "/promotions/christmas-av-packages-singapore/", gear: [], img: "/promotions/christmas-2026-promotion.webp", alt: "Christmas 2026 Promotion: from $888 plus 10% off additional AV rentals" },
+  { art: true, bg: "#7a0000", meta: "Chinese New Year promotion", title: "Chinese New Year 2027 Promotion", cta: "Explore Festive Packages", href: "/promotions/festive-av-packages-singapore/", gear: [], img: "/promotions/cny-2027-promotion.webp", alt: "Chinese New Year 2027 Promotion: from $888 plus 10% off additional AV rentals" },
   { art: true, bg: "#f1f1f1", meta: "Charity promotion", title: "Giving back. One event at a time.", cta: "Find Out More", href: "/promotions/promotion-charity-singapore-led-walls-event/", gear: [], img: "/promotions/charity-giving-back-promotion.webp", alt: "Giving back, one event at a time: 10% off plus we donate 5%, for registered charities and NPOs" },
 ];
 
@@ -357,8 +273,7 @@ export default function HomeV3() {
           </div>
           <div className="v3-links v3-links-row" data-rv>
             <ArrowLink href="/portfolio">See all projects</ArrowLink>
-            <ArrowLink href="/mockup/led-walls-v3">LED wall rental</ArrowLink>
-            <ArrowLink href="/mockup/stage-rental-v3">Stage rental</ArrowLink>
+            <ArrowLink href="/services/led-walls">LED wall rental</ArrowLink>
           </div>
         </div>
       </section>
@@ -394,13 +309,6 @@ export default function HomeV3() {
               </ul>
             ))}
             <p className="v3-logo-more">And more.</p>
-          </div>
-          {/* Links under the logos, in one row like the events section (Jovin, 19 Nov) */}
-          <div className="v3-links v3-links-row" data-rv>
-            <ArrowLink href="/mockup/events/conference-av-rental">Conference AV</ArrowLink>
-            <ArrowLink href="/mockup/events/school-sound-system-rental">School events</ArrowLink>
-            <ArrowLink href="/mockup/events/roadshow-led-screen-rental">Roadshows</ArrowLink>
-            <ArrowLink href="/mockup/events/dinner-and-dance-av">Dinner and dance</ArrowLink>
           </div>
         </div>
       </section>

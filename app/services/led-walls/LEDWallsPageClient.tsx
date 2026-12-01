@@ -7,7 +7,7 @@ import { ledWallsFaqs } from "@/lib/faqs";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Eye, MonitorUp, RadioTower, Sun } from "lucide-react";
 import Link from "next/link";
-import posthog from "posthog-js";
+import { track } from "@/lib/analytics";
 
 const specifications = [
   { value: "P2.5", label: "Fine-pitch indoor panels" },
@@ -70,7 +70,7 @@ export default function LEDWallsPageClient() {
             <Link
               href="/contact"
               onClick={() =>
-                posthog.capture("get_a_quote_clicked", {
+                track("get_a_quote_clicked", {
                   service_page: "led-walls",
                 })
               }
@@ -189,7 +189,7 @@ export default function LEDWallsPageClient() {
             <Link
               href="/contact"
               onClick={() =>
-                posthog.capture("get_a_quote_clicked", {
+                track("get_a_quote_clicked", {
                   service_page: "led-walls",
                   source: "led_wall_cta",
                 })
@@ -201,6 +201,12 @@ export default function LEDWallsPageClient() {
             </Link>
           </div>
         </section>
+
+        <p className="mb-16 text-center font-sans text-base text-brand-off-white/70">
+          See one of our LED walls in action at the{" "}
+          <Link href="/blog/ndp-2026-marina-barrage-live-screening/" className="underline hover:text-brand-off-white">NDP 2026 live screening at Marina Barrage</Link>
+          .
+        </p>
 
         <FaqSection faqs={ledWallsFaqs} />
       </motion.div>
