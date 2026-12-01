@@ -7,10 +7,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { track } from "@/lib/analytics";
 
-// MOCKUP by Rankr (25 Nov 2026): on review pages (/mockup/...) the menu opens the Design 2 mockup of a page where one exists.
-// Real pages are not affected.
-const MOCKUP_LINKS: Record<string, string> = { "/services": "/mockup/services-v3/" };
-
 const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Our Work", href: "/portfolio" },
@@ -23,7 +19,6 @@ const navLinks = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const onMockup = (usePathname() ?? "").startsWith("/mockup");
 
   // Handle scroll effect for navbar background
   useEffect(() => {
@@ -170,7 +165,7 @@ export default function Navbar() {
                             whileTap={{ y: 2, scale: 0.98 }}
                           >
                             <Link
-                              href={onMockup ? (MOCKUP_LINKS[link.href] ?? link.href) : link.href}
+                              href={link.href}
                               onClick={() => {
                                 toggleMenu();
                                 track('nav_link_clicked', { link_name: link.name, href: link.href });
