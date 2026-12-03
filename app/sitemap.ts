@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/stage-rental", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/projector-rental", changeFrequency: "monthly", priority: 0.8 },
     { path: "/events/cny-event-av", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/events/dinner-and-dance-av", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/events/town-hall-sound-system", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/photography", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/videography", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/talent", changeFrequency: "monthly", priority: 0.8 },
