@@ -29,6 +29,7 @@ const sections: Section[] = [
       { href: "/mockup/cny-event-av-v3/", title: "Chinese New Year event AV", note: "Event page. Waiting for Jovin's OK." },
       { href: "/mockup/speech-day-sound-v3/", title: "Speech day sound system", note: "Month 2 event page (7 Dec). Waiting for Jovin's OK." },
       { href: "/mockup/videography-v3/", title: "Event videography", note: "Month 2 rewrite of the videography page (7 Dec). Waiting for Jovin's OK." },
+      { href: "/mockup/photo-booth-rental-v3/", title: "Photo booth rental", note: "Month 2 service page, new (7 Dec). Waiting for Jovin's OK." },
       { href: "/mockup/service-template-v3/", title: "Service page template", note: "The slots every service page fills, each one explained." },
       { href: "/mockup/wireframes/review/", title: "Design board", note: "Home, LED walls, stage, CNY and the template, desktop and phone side by side. Short link /board." },
     ],
