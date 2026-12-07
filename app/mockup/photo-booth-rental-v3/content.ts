@@ -26,8 +26,8 @@ const PB_PROJECTS: Project[] = [
     tag: "Beach party",
     title: "A university beach party for student founders",
     spec: ["Instant photo booth", "Customised backdrop", "2 hours"],
-    line: "A beach-themed celebration for a university's student founders, alumni and startup teams. We ran an instant photo booth with a customised event backdrop for two hours, next to the LED wall and sound system we set up for the programme.",
-    pos: "50% 15%",
+    line: "A beach-themed party for a university's student founders. We ran an instant photo booth with a customised backdrop for two hours, next to our LED wall and sound.",
+    pos: "50% 100%",
   },
   {
     img: "/portfolio-jobs/photo-booth-rental_four-graduates-at-the-backdrop.webp",
@@ -60,6 +60,7 @@ const PB_PROJECTS: Project[] = [
     title: "Our crew on the booth",
     spec: ["Crew on site", "Printer on site"],
     line: "At the beach party, our crew ran the booth from start to finish, with the camera, laptop and printer beside the backdrop so each print came out on the spot.",
+    pos: "75% 50%",
   },
 ];
 
