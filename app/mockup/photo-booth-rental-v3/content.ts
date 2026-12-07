@@ -60,7 +60,6 @@ const PB_PROJECTS: Project[] = [
     title: "Our crew on the booth",
     spec: ["Crew on site", "Printer on site"],
     line: "At the beach party, our crew ran the booth from start to finish, with the camera, laptop and printer beside the backdrop so each print came out on the spot.",
-    pos: "75% 50%",
   },
 ];
 
