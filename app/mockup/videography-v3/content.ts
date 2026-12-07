@@ -6,7 +6,9 @@
 // Project: the Sino Elite dragon boat festival at The Kallang (track record: "videography, including drone videography and video
 // editing, for an MNC event"), photos from the Drive folder Jovin sent on 7 Dec (behind the scenes by PixelPro's crew). Client not
 // named. Livestreaming: the track record lists videography and livestream for corporate client events. The live page's camera photo
-// looks like stock, so it is not used.
+// looks like stock, so it is not used. Friends in Concert 2026 added at Jovin's request (7 Dec, 11:29 PM): track record "videography
+// for the filming of Friends in Concert 2026", 15 August 2026; photo from his Drive folder, Esplanade signage in shot. Event named
+// because Jovin named it; the organiser is not.
 import type { ServiceV2Content } from "../_v2/ServiceV2";
 import { type Project, waLink } from "../_v2/data";
 
@@ -18,6 +20,14 @@ const VID_PROJECTS: Project[] = [
     title: "A dragon boat festival, filmed from the water",
     spec: ["Camera boat", "Gimbal cameras", "Drone", "Editing"],
     line: "A corporate dragon boat festival at The Kallang, with company crews racing and a prize-giving on stage. We filmed the races from a camera boat on the course, then edited the day into the final video.",
+  },
+  {
+    img: "/portfolio-jobs/videography_friends-in-concert-cast-at-the-esplanade.webp",
+    alt: "The Friends in Concert 2026 performers gathered for a group photo at the Esplanade",
+    tag: "Concert filming",
+    title: "Friends in Concert 2026 at the Esplanade",
+    spec: ["Videography", "Live performances"],
+    line: "Friends in Concert 2026, a live concert at the Esplanade in August 2026. We filmed the performances on the day.",
   },
   {
     img: "/portfolio-jobs/videography_drone-pilot-launching-at-the-course.webp",

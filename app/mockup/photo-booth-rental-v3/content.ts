@@ -4,7 +4,9 @@
 // Facts from PixelPro's own write-ups in the Drive: MLEP-JC graduation at The Pod, National Library (instant-print booth, 3 hours,
 // unlimited prints, on-site setup and operation, plus an event photographer and edited photos), SUTD DIVE beach party (instant booth,
 // customised event backdrop, 2 hours, with the LED wall and sound) and PUB's National Day at Marina Barrage (complimentary booth for
-// the public). Photos: the MLEP folder Jovin sent on 7 Dec, 6:11 PM. Clients not named, as on the other pages.
+// the public). Photos: the MLEP folder Jovin sent on 7 Dec, 6:11 PM, and the SUTD Dive Party folder (Jovin, 7 Dec 11:49 PM). Its
+// backdrop is a silver glitter print, so the copy says "customised event backdrop" (the write-up's words), not "made to the theme".
+// Clients not named, as on the other pages.
 // Left out until PixelPro confirms (Month 1 report, ask 2): props, digital copies or QR sharing, print sizes.
 import type { ServiceV2Content } from "../_v2/ServiceV2";
 import { type Project, waLink } from "../_v2/data";
@@ -17,6 +19,15 @@ const PB_PROJECTS: Project[] = [
     title: "A junior college graduation, with a print for everyone",
     spec: ["Instant-print photo booth", "Backdrop", "Studio lights", "Unlimited prints"],
     line: "A junior college graduation ceremony at The Pod in the National Library Building. We ran an instant-print photo booth for three hours with unlimited prints, so graduates, teachers and guests each took a keepsake home.",
+  },
+  {
+    img: "/portfolio-jobs/photo-booth-rental_founders-posing-at-a-beach-party.webp",
+    alt: "Student founders in party glasses posing with an inflatable shark at PixelPro's photo booth, the booth camera in front of them",
+    tag: "Beach party",
+    title: "A university beach party for student founders",
+    spec: ["Instant photo booth", "Customised backdrop", "2 hours"],
+    line: "A beach-themed celebration for a university's student founders, alumni and startup teams. We ran an instant photo booth with a customised event backdrop for two hours, next to the LED wall and sound system we set up for the programme.",
+    pos: "50% 15%",
   },
   {
     img: "/portfolio-jobs/photo-booth-rental_four-graduates-at-the-backdrop.webp",
@@ -41,6 +52,14 @@ const PB_PROJECTS: Project[] = [
     title: "A photographer for the ceremony",
     spec: ["Event photographer", "Edited photos"],
     line: "At the same graduation, our photographer covered the speeches and the ceremony while the booth ran, and the edited photos went to the organisers after the event.",
+  },
+  {
+    img: "/portfolio-jobs/photo-booth-rental_crew-running-the-booth-at-a-beach-party.webp",
+    alt: "PixelPro crew running the photo booth at a university party, with the printer and laptop on a flight case beside the backdrop and two studio lights",
+    tag: "Run by our crew",
+    title: "Our crew on the booth",
+    spec: ["Crew on site", "Printer on site"],
+    line: "At the beach party, our crew ran the booth from start to finish, with the camera, laptop and printer beside the backdrop so each print came out on the spot.",
   },
 ];
 
@@ -67,7 +86,7 @@ export const c: ServiceV2Content = {
     title: "Fun for your guests, and a photo they keep.",
     paragraphs: [
       "A photo booth gives guests something to do between the formal parts of your event, and a print to take home when it ends. At a graduation, it's where friends line up for one last photo in uniform.",
-      "We bring the booth, the lights and a backdrop to match your theme, design the print layout with your logo and event branding, and run it for the hours you book. For a university beach party, we customised the backdrop to the theme.",
+      "We bring the booth, the lights and a backdrop to match your theme, design the print layout with your logo and event branding, and run it for the hours you book. For a university beach party, we set up a customised event backdrop.",
       "Tell us the date, the venue and how many guests you expect, and we'll suggest how long to run the booth.",
     ],
   },
@@ -96,7 +115,7 @@ export const c: ServiceV2Content = {
     items: [
       { tab: "Schools", who: "Graduations & School Events", events: "Graduations and school celebrations", copy: "A print for every graduate, and a photographer for the ceremony if you'd like both. We regularly work with MOE schools and understand their procurement processes.", links: [{ label: "Event photography", href: "/services/photography/" }] },
       { tab: "Corporate", who: "Company Events & Dinners", events: "D&Ds, annual dinners and launches", copy: "Your logo and event branding on every print, so guests take your event home. Pair it with the stage, LED wall and sound for the night.", links: [{ label: "Dinner and dance AV", href: "/events/dinner-and-dance-av/" }] },
-      { tab: "Parties", who: "Parties & Celebrations", events: "Themed parties and alumni nights", copy: "A backdrop made for your theme, as for a university beach party where we also ran the LED wall and the sound.", links: [{ label: "LED wall rental", href: "/services/led-walls/" }] },
+      { tab: "Parties", who: "Parties & Celebrations", events: "Themed parties and alumni nights", copy: "A customised backdrop for your event, as at a university beach party where we also ran the LED wall and the sound.", links: [{ label: "LED wall rental", href: "/services/led-walls/" }] },
       { tab: "Public", who: "Public & Community Events", events: "National Day and festivals", copy: "A photo booth for the public, as at the National Day celebrations at Marina Barrage, where we also ran the LED wall and sound for the parade screening.", links: [{ label: "NDP 2026 at Marina Barrage", href: "/blog/ndp-2026-marina-barrage-live-screening/" }] },
     ],
   },
@@ -140,7 +159,7 @@ export const c: ServiceV2Content = {
     { q: "How long can we have the photo booth?", a: "As long as your event needs. We've run it for two hours at a university party and three hours at a graduation ceremony. The hours of service are part of your quotation." },
     { q: "Can you set up a photo booth for a school graduation?", a: "Yes. At a junior college graduation at the National Library, we ran an instant-print photo booth with unlimited prints alongside our event photographer. We regularly work with MOE schools and understand their procurement processes. As a GeBIZ-registered vendor listed on GeBIZ Mall, we support purchases through GeBIZ and SAP Ariba, as well as e-invoicing." },
     { q: "Can you add a photographer, an LED wall or sound?", a: "Yes, from the same team. At a graduation, our photographer covered the ceremony while the booth ran. At a university beach party, we ran the photo booth with an LED wall and the sound system.", link: { label: "Event photography", href: "/services/photography/" } },
-    { q: "Can you customise the backdrop to our theme?", a: "Yes. For a university beach party, we set up the photo booth with a customised event backdrop to match the theme." },
+    { q: "Can you customise the backdrop for our event?", a: "Yes. For a university beach party, we set up the photo booth with a customised event backdrop." },
     { q: "Do you handle setup and dismantling?", a: "Yes. Our crew delivers and sets up the booth, tests it before your guests arrive, runs it during your event and manages the dismantling after." },
   ],
 };
