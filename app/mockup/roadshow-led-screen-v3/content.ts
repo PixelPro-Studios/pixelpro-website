@@ -11,9 +11,10 @@ import { type Project, waLink } from "../_v2/data";
 
 const RS_PROJECTS: Project[] = [
   {
-    img: "/portfolio-jobs/roadshow-led-screen-rental_led-wall-and-stage-in-the-atrium.webp",
-    alt: "A 5.5 m × 3 m PixelPro LED wall above a red-skirted stage in a mall atrium",
+    img: "/portfolio-jobs/roadshow-led-screen-rental_band-under-the-led-wall-in-the-atrium.webp",
+    alt: "A band performing on a PixelPro stage under a 5.5 m × 3 m LED wall in a mall atrium, with the audience in front",
     tag: "Featured project · Mall atrium",
+    pos: "50% 100%",
     title: "A festival in a mall atrium",
     spec: ["5.5 m × 3 m LED wall", "7 m × 4 m stage", "Sound and wireless mics"],
     line: "A community festival with performances, booths and a guest-of-honour segment. Working in a mall meant building most of the LED wall and stage overnight, so everything was tested before the event began.",

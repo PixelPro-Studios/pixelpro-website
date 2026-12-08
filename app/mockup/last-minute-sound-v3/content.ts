@@ -122,7 +122,7 @@ export const c: ServiceV2Content = {
       ["Live Operation & Dismantling", "Our engineer stays on standby throughout your event and manages the post-event dismantling."],
     ],
   },
-  reviews: ["Ng Sherelle", "Gwendolyn Anne David", "Reshan Sivasamy"],
+  reviews: ["Ng Sherelle", "f eli", "Reshan Sivasamy"], // not Gwendolyn Anne David: her quote opens with "Seamless", a word Lukas banned
   pricing: {
     title: "Pricing Factor | What Affects the Quotation",
     intro: "Competitive Rental Rates, Tailored to Your Event. At PixelPro Studios, we believe clear, professional sound should be accessible without compromising on quality or service reliability.",
