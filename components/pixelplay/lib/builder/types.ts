@@ -54,7 +54,6 @@ export interface Placement {
 export interface EventSetup {
   type: EventType;
   pax: number;
-  budgetSgd: number;
 }
 
 export interface Grid {

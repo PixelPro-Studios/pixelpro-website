@@ -1,3 +1,4 @@
+// Live since 8 Dec 2026 (Jovin approved all three pages, 7 Dec 11:30 PM).
 // MOCKUP by Rankr (7 Dec 2026). Event videography rewrite in Design 2, laid out like the approved service pages.
 // Plan row (Free-otion, M2): rewrite /services/videography/, target "event video production singapore"; GSC already shows the
 // live page for "video production packages", "seminars event videography" and "event video production".

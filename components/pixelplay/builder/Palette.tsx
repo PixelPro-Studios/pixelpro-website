@@ -56,7 +56,7 @@ function ItemCard({ kind, count, compact }: { kind: ItemKind; count: number; com
         style={{ touchAction: "pan-x pan-y" }}
       >
         <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${CATEGORY_TONE[item.category]}`}><ItemIcon kind={kind} /></span>
-        <span className="min-w-0"><span className="block text-[0.8125rem] font-semibold text-[var(--ink)]">{item.label}</span><span className="block text-[11px] text-[var(--ink-muted)]">{item.priceHint}</span></span>
+        <span className="min-w-0 text-[0.8125rem] font-semibold text-[var(--ink)]">{item.label}</span>
       </button>
       <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-muted)]" role="group" aria-label={`${item.label} quantity`}>
         <button type="button" className="quantity-button" aria-label={`Remove one ${item.label}`} disabled={count === 0} onClick={() => changeQuantity(-1)}><Icon name="minus" /></button>

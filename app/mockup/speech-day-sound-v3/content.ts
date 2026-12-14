@@ -1,3 +1,4 @@
+// Live since 8 Dec 2026 (Jovin approved all three pages, 7 Dec 11:30 PM).
 // MOCKUP by Rankr (7 Dec 2026). Speech day sound system in Design 2, laid out like the approved event pages (CNY, D&D, town hall).
 // Plan row (Free-otion, M2): /events/speech-day-sound-system/, target "speech day sound system".
 // Facts: PixelPro's own write-up "49th Annual Speech & Prize Presentation Ceremony 2026 & Tamil Fest 2026 Website Copy" (Drive):

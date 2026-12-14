@@ -67,7 +67,7 @@ export function SetupScreen({ onExit }: { onExit: () => void }) {
               Build your event, block by block
             </h1>
             <p className="mt-2 max-w-xl text-sm text-[var(--ink-muted)]">
-              Pick a room, add stages, speakers and lights, and watch the price and your score update as you go.
+              Pick a room, add stages, speakers and lights, and watch your score update as you go.
             </p>
           </div>
 
@@ -107,7 +107,6 @@ export function SetupScreen({ onExit }: { onExit: () => void }) {
               <EventFields
                 type={event.type}
                 pax={event.pax}
-                budget={event.budgetSgd}
                 onChange={(patch) => setEvent((e) => ({ ...e, ...patch }))}
               />
 

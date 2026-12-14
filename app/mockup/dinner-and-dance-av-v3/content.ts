@@ -1,3 +1,4 @@
+// Live since 3 Dec 2026 (Jovin approved both pages to go live).
 // MOCKUP by Rankr (1 Dec 2026). Dinner and dance AV in Design 2, laid out like the pages Jovin approved (LED, AV, stage, sound,
 // projector, CNY), so his feedback applies up front: subhead + two intro lines, Why choose, a write-up per project, Complete ...
 // & Technical Support, support block, Our Process without the 50% booking, pricing write-up, rental days in the quote message,

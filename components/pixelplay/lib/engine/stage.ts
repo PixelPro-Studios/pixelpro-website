@@ -1,6 +1,5 @@
 import {
   hasStageFootprint,
-  provideStage,
   type CheckResult,
   type PlayConfig,
   type StageActivity,
@@ -94,15 +93,6 @@ export function evaluateStage(config: PlayConfig): CheckResult[] {
       category: "stage",
       status: "info",
       message: "T-shaped stages work well for catwalk / aisle moments in ballrooms.",
-    });
-  }
-
-  if (provideStage(stage)) {
-    checks.push({
-      id: "stage-budget",
-      category: "stage",
-      status: "info",
-      message: "Stage platforms typically run around ~$100/sqm/day depending on height, vendor, and skirting.",
     });
   }
 

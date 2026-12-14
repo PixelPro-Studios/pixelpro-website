@@ -1,6 +1,5 @@
 "use client";
 
-import { useInsights } from "@/components/pixelplay/builder/useInsights";
 import { trackPlan } from "@/components/pixelplay/lib/analytics";
 import { usePlayStore } from "@/components/pixelplay/lib/store";
 import { planLink, planMessage } from "@/components/pixelplay/lib/whatsapp";
@@ -14,7 +13,6 @@ const label = "block text-[0.8125rem] font-semibold text-[var(--ink)]";
 export function WhatsAppForm() {
   const config = usePlayStore((s) => s.config);
   const placements = usePlayStore((s) => s.placements);
-  const { price } = useInsights();
   const [d, setD] = useState({ date: "", venue: "", notes: "" });
   const set = (k: keyof typeof d) => (e: { target: { value: string } }) => setD((v) => ({ ...v, [k]: e.target.value }));
 
@@ -39,7 +37,7 @@ export function WhatsAppForm() {
         <textarea rows={3} className={field} value={d.notes} onChange={set("notes")} />
       </label>
       <a
-        href={planLink(planMessage(config, placements, price, d))}
+        href={planLink(planMessage(config, placements, d))}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackPlan("whatsapp_clicked", { venue: config.venue.name, event: config.event.type, pax: config.event.pax })}

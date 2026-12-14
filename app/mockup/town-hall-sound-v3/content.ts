@@ -1,3 +1,4 @@
+// Live since 3 Dec 2026 (Jovin approved both pages to go live).
 // MOCKUP by Rankr (1 Dec 2026). Town hall sound system in Design 2, laid out like the pages Jovin approved (LED, AV, stage, sound,
 // projector, CNY), so his feedback applies up front. Plan row (Free-otion): /events/town-hall-sound-system/, absorbs the AGM page.
 // Jovin's own words: intro2 is his AV-page Corporate line; the support block is his AV-page support copy (as on the sound page);

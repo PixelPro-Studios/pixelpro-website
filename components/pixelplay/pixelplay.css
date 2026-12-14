@@ -96,9 +96,6 @@
   @media (max-width: 639px) {
     input:not([type="range"]), select, textarea { font-size: 16px !important; }
     input[type="range"] { min-height: 44px; }
-    .hud-budget { display: flex; align-items: center; gap: 12px; padding: 0 2px 4px; }
-    .hud-budget > div:first-child { flex-shrink: 0; }
-    .hud-budget > div:last-child { flex: 1; margin-top: 0; }
     .hud-score p { font-family: var(--font-body), sans-serif; font-size: 9px; }
     .view-controls { gap: 4px; }
     .view-controls button { padding-inline: 9px; font-size: 11px; }

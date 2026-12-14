@@ -9,7 +9,7 @@ import {
   stageFrontRow,
   stageOf,
 } from "@/components/pixelplay/lib/builder/grid";
-import type { EventSetup, Grid, ItemKind, Placement, PlacementSettings, Rotation } from "@/components/pixelplay/lib/builder/types";
+import type { Grid, ItemKind, Placement, PlacementSettings, Rotation } from "@/components/pixelplay/lib/builder/types";
 import { runSufficiencyEngine } from "@/components/pixelplay/lib/engine";
 import { recommendSpeakerCount, recommendSubwooferCount } from "@/components/pixelplay/lib/engine/audio";
 import { maxLedHeightM } from "@/components/pixelplay/lib/engine/led";
@@ -20,7 +20,7 @@ import {
   estimateSplAt,
 } from "@/components/pixelplay/lib/engine/spl";
 import type { Vec3 } from "@/components/pixelplay/lib/layout";
-import type { CheckResult, PlayConfig, PriceEstimate } from "@/components/pixelplay/lib/types";
+import type { CheckResult, PlayConfig } from "@/components/pixelplay/lib/types";
 import { totalMicCount } from "@/components/pixelplay/lib/types";
 
 export type FixAction =
@@ -48,8 +48,6 @@ export interface Insights {
   passed: CheckResult[];
   score: number;
   stars: 0 | 1 | 2 | 3;
-  itemCost: Map<string, { low: number; high: number }>;
-  overBudgetBy: number;
 }
 
 /** Where people stand: every free floor cell in front of the stage. */
@@ -112,21 +110,6 @@ function target(grid: Grid, placements: Placement[], toward: "audience" | "stage
   return [0, -grid.rows / 2 + (front + grid.rows) / 2];
 }
 
-/** Which price lines each kind shares, so every item can show its own cost. */
-const LINE_KINDS: Record<string, ItemKind[]> = {
-  screen: ["led"],
-  engineer: ["led"],
-  stage: ["stage"],
-  pa: ["speaker"],
-  mixer: ["speaker"],
-  subs: ["sub"],
-  mics: ["mic"],
-  par: ["par"],
-  movers: ["mover", "truss"],
-  fog: ["fog"],
-  photobooth: ["photobooth"],
-};
-
 /** Engine checks that the grid already enforces, or that don't apply here. */
 const SKIP_CHECKS = new Set(["lighting-mover-density", "lighting-par", "lighting-movers"]);
 
@@ -134,8 +117,6 @@ export function computeInsights(
   grid: Grid,
   placements: Placement[],
   config: PlayConfig,
-  event: EventSetup,
-  price: PriceEstimate,
 ): Insights {
   const of = (kind: ItemKind) => placements.filter((p) => p.kind === kind);
   const speakers = of("speaker");
@@ -336,34 +317,8 @@ export function computeInsights(
     tips.push(tip);
   }
 
-  const mid = (price.lowSgd + price.highSgd) / 2;
-  const overBudgetBy = Math.max(0, Math.round(mid - event.budgetSgd));
-  if (overBudgetBy > 0) {
-    tips.push({
-      id: "over-budget",
-      tone: "warn",
-      title: `About $${overBudgetBy.toLocaleString("en-SG")} over your budget`,
-      detail: "Open the cost breakdown to see where the money goes.",
-    });
-  }
-
   const order = { fail: 0, warn: 1, info: 2 };
   tips.sort((a, b) => order[a.tone] - order[b.tone]);
-
-  /* ---- per-item cost ---- */
-  const itemCost = new Map<string, { low: number; high: number }>();
-  for (const line of price.lines) {
-    const kinds = LINE_KINDS[line.id];
-    if (!kinds) continue;
-    const owners = placements.filter((p) => kinds.includes(p.kind));
-    for (const p of owners) {
-      const prev = itemCost.get(p.id) ?? { low: 0, high: 0 };
-      itemCost.set(p.id, {
-        low: prev.low + line.lowSgd / owners.length,
-        high: prev.high + line.highSgd / owners.length,
-      });
-    }
-  }
 
   /* ---- score ---- */
   const fails = tips.filter((t) => t.tone === "fail").length;
@@ -375,7 +330,6 @@ export function computeInsights(
   if (of("par").length || of("mover").length) score += 10;
   score += 30 * (coverage ?? 0);
   score += Math.max(0, 25 - fails * 10 - warns * 4);
-  if (overBudgetBy > 0) score -= 10;
   score = Math.round(Math.max(0, Math.min(100, score)));
   const stars = score >= 85 ? 3 : score >= 65 ? 2 : score >= 40 ? 1 : 0;
 
@@ -386,7 +340,5 @@ export function computeInsights(
     passed: checks.filter((c) => c.status === "pass"),
     score,
     stars,
-    itemCost,
-    overBudgetBy,
   };
 }

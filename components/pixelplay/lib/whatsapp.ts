@@ -1,13 +1,12 @@
 import { EVENT_LABELS } from "@/components/pixelplay/builder/EventSettings";
 import { itemName, SCREEN_LABELS } from "@/components/pixelplay/lib/builder/catalog";
 import type { Placement } from "@/components/pixelplay/lib/builder/types";
-import { formatSgdRange } from "@/components/pixelplay/lib/pricing/estimate";
-import { provideStage, wantsScreenRental, type PlayConfig, type PriceEstimate } from "@/components/pixelplay/lib/types";
+import { provideStage, wantsScreenRental, type PlayConfig } from "@/components/pixelplay/lib/types";
 
 export type PlanDetails = { date: string; venue: string; notes: string };
 
 /** The layout as a WhatsApp message: one detail per line, with the page named so PixelPro can see where it came from. */
-export function planMessage(config: PlayConfig, placements: Placement[], price: PriceEstimate, d: PlanDetails): string {
+export function planMessage(config: PlayConfig, placements: Placement[], d: PlanDetails): string {
   const { venue, event, stage, screen } = config;
   const kit: string[] = [];
   if (provideStage(stage)) kit.push(`Stage ${stage.lengthM} m × ${stage.widthM} m, ${stage.heightM} m high`);
@@ -35,7 +34,6 @@ export function planMessage(config: PlayConfig, placements: Placement[], price: 
     "Need operator on site: Yes/No",
     "Setup:",
     ...kit.map((k) => `- ${k}`),
-    `Estimate shown: ${formatSgdRange(price.lowSgd, price.highSgd)} per day`,
     ...(d.notes.trim() ? [`Notes: ${d.notes.trim()}`] : []),
   ].join("\n");
 }

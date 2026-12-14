@@ -4,12 +4,8 @@ import { Icon } from "@/components/pixelplay/builder/icons";
 import { TipList } from "@/components/pixelplay/builder/Tips";
 import type { Tip } from "@/components/pixelplay/lib/builder/insights";
 import { useInsights } from "@/components/pixelplay/builder/useInsights";
-import { PriceRange } from "@/components/pixelplay/pricing/PriceRange";
-import { formatSgdRange } from "@/components/pixelplay/lib/pricing/estimate";
 import { usePlayStore } from "@/components/pixelplay/lib/store";
 import { useEffect, useRef, useState } from "react";
-
-const sgd = (n: number) => `$${Math.round(n).toLocaleString("en-SG")}`;
 
 export function Stars({ stars, className = "h-4 w-4" }: { stars: number; className?: string }) {
   return (
@@ -23,22 +19,6 @@ export function Stars({ stars, className = "h-4 w-4" }: { stars: number; classNa
         />
       ))}
     </span>
-  );
-}
-
-function BudgetMeter({ low, high, budget }: { low: number; high: number; budget: number }) {
-  const max = Math.max(budget * 1.25, high * 1.05, 1);
-  const lowPct = (low / max) * 100;
-  const highPct = (high / max) * 100;
-  const budgetPct = (budget / max) * 100;
-  const mid = (low + high) / 2;
-  const tone = mid > budget ? "bg-[var(--fail)]" : high > budget ? "bg-[var(--warn)]" : "bg-[var(--accent)]";
-  return (
-    <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[var(--surface-sunken)]">
-      <div className={`absolute inset-y-0 left-0 rounded-full opacity-35 ${tone}`} style={{ width: `${highPct}%` }} />
-      <div className={`absolute inset-y-0 left-0 rounded-full ${tone} transition-[width] duration-300`} style={{ width: `${lowPct}%` }} />
-      <div className="absolute inset-y-[-2px] w-0.5 bg-[var(--ink)]" style={{ left: `${budgetPct}%` }} title="Your budget" />
-    </div>
   );
 }
 
@@ -70,8 +50,6 @@ function Confetti({ nonce }: { nonce: number }) {
   );
 }
 
-type Drawer = "tips" | "cost" | null;
-
 /** One-line version of the top tip, so the HUD never changes height. */
 function HudTip({ tip }: { tip: Tip }) {
   const applyFix = usePlayStore((s) => s.applyFix);
@@ -97,11 +75,10 @@ function HudTip({ tip }: { tip: Tip }) {
 }
 
 export function Hud() {
-  const { price, insights } = useInsights();
-  const budget = usePlayStore((s) => s.event.budgetSgd);
+  const { insights } = useInsights();
   const setQuoteOpen = usePlayStore((s) => s.setQuoteOpen);
   const placed = usePlayStore((s) => s.placements.length);
-  const [drawer, setDrawer] = useState<Drawer>(null);
+  const [tipsOpen, setTipsOpen] = useState(false);
   const [burst, setBurst] = useState(0);
   const lastStars = useRef(insights.stars);
 
@@ -113,35 +90,27 @@ export function Hud() {
   }, [insights.stars, placed]);
 
   const top = insights.tips[0];
-  const toggle = (d: Drawer) => setDrawer((cur) => (cur === d ? null : d));
+  const toggleTips = () => setTipsOpen((v) => !v);
 
   return (
     <div className="builder-hud relative z-20 shrink-0">
-      {drawer ? (
+      {tipsOpen ? (
         <div className="absolute right-0 bottom-full left-0 flex justify-center px-3 pb-2 sm:px-4">
           <div className="animate-step-in card max-h-[min(65dvh,32rem)] w-full max-w-xl overflow-y-auto p-4 shadow-[var(--shadow-lg)]">
             <div className="mb-3 flex items-center justify-between">
-              <p className="font-pixel text-base font-bold text-[var(--ink)]">
-                {drawer === "tips" ? "Recommendations" : "Cost breakdown"}
-              </p>
-              <button type="button" onClick={() => setDrawer(null)} className="flex h-11 w-11 items-center justify-center rounded-lg text-[var(--ink-subtle)] hover:text-[var(--ink)]" aria-label="Close">
+              <p className="font-pixel text-base font-bold text-[var(--ink)]">Recommendations</p>
+              <button type="button" onClick={() => setTipsOpen(false)} className="flex h-11 w-11 items-center justify-center rounded-lg text-[var(--ink-subtle)] hover:text-[var(--ink)]" aria-label="Close">
                 <Icon name="close" />
               </button>
             </div>
-            {drawer === "tips" ? (
-              <TipList tips={insights.tips} passed={insights.passed.length} />
-            ) : price.lines.length ? (
-              <PriceRange estimate={price} />
-            ) : (
-              <p className="text-sm text-[var(--ink-muted)]">Nothing in the room yet. Add some gear to see costs.</p>
-            )}
+            <TipList tips={insights.tips} passed={insights.passed.length} />
           </div>
         </div>
       ) : null}
 
       <div className="hud-bar grid grid-cols-[1fr_auto_auto] items-center gap-2 border-t border-[var(--line)] bg-white/90 px-3 py-2.5 backdrop-blur-xl sm:flex sm:gap-4 sm:px-4">
         {/* Score */}
-        <div className="hud-score relative col-start-1 row-start-2 flex min-w-0 items-center gap-2.5">
+        <div className="hud-score relative flex min-w-0 items-center gap-2.5 sm:flex-1 lg:flex-none">
           <Confetti nonce={burst} />
           <div>
             <Stars stars={insights.stars} />
@@ -152,33 +121,15 @@ export function Hud() {
           </div>
         </div>
 
-        {/* Budget */}
-        <button
-          type="button"
-          onClick={() => toggle("cost")}
-          className="hud-budget group col-span-3 col-start-1 row-start-1 min-w-0 flex-1 rounded-xl px-2 py-1 text-left transition hover:bg-[var(--surface-sunken)] sm:max-w-xs"
-          aria-expanded={drawer === "cost"}
-        >
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="font-display text-sm font-bold tabular-nums text-[var(--ink)]">
-              {price.lines.length ? formatSgdRange(price.lowSgd, price.highSgd) : "$0"}
-            </span>
-            <span className="hidden shrink-0 text-[11px] text-[var(--ink-subtle)] sm:inline">of {sgd(budget)}</span>
-          </div>
-          <div className="mt-1.5">
-            <BudgetMeter low={price.lowSgd} high={price.highSgd} budget={budget} />
-          </div>
-        </button>
-
         {/* Top tip */}
-        <div className="hidden min-w-0 flex-[1.4] lg:block">
+        <div className="hidden min-w-0 flex-1 lg:block">
           {top ? (
             <div className="flex items-center gap-2">
               <HudTip tip={top} />
               {insights.tips.length > 1 ? (
                 <button
                   type="button"
-                  onClick={() => toggle("tips")}
+                  onClick={toggleTips}
                   className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-softer)]"
                 >
                   +{insights.tips.length - 1} more
@@ -192,9 +143,9 @@ export function Hud() {
 
         <button
           type="button"
-          onClick={() => toggle("tips")}
-          className="relative col-start-2 row-start-2 flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--ink)] lg:hidden"
-          aria-expanded={drawer === "tips"}
+          onClick={toggleTips}
+          className="relative flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--ink)] lg:hidden"
+          aria-expanded={tipsOpen}
         >
           Tips
           {insights.tips.length ? (
@@ -208,7 +159,7 @@ export function Hud() {
           type="button"
           onClick={() => setQuoteOpen(true)}
           disabled={!placed}
-          className="col-start-3 row-start-2 min-h-11 shrink-0 rounded-xl bg-[var(--accent)] px-3.5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-accent)] transition hover:-translate-y-px hover:bg-[var(--accent-hover)] disabled:opacity-45 disabled:hover:translate-y-0"
+          className="min-h-11 shrink-0 rounded-xl bg-[var(--accent)] px-3.5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-accent)] transition hover:-translate-y-px hover:bg-[var(--accent-hover)] disabled:opacity-45 disabled:hover:translate-y-0"
         >
           <span className="hidden sm:inline">Get it quoted →</span>
           <span className="sm:hidden">Quote →</span>

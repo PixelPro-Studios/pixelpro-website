@@ -17,7 +17,6 @@ import {
 import { footprintOf, isOnDeck, stageOf } from "@/components/pixelplay/lib/builder/grid";
 import type { Placement, PlacementSettings, Rotation } from "@/components/pixelplay/lib/builder/types";
 import { maxLedHeightM } from "@/components/pixelplay/lib/engine/led";
-import { formatSgdRange } from "@/components/pixelplay/lib/pricing/estimate";
 import { usePlayStore } from "@/components/pixelplay/lib/store";
 import type { ReactNode } from "react";
 
@@ -239,7 +238,6 @@ export function Inspector() {
 
   if (!selectedId || !p) return null;
   const item = CATALOG[p.kind];
-  const cost = insights.itemCost.get(p.id);
   const tips = insights.tips.filter((t) => t.itemIds?.includes(p.id));
   const { w, d } = footprintOf(p);
 
@@ -252,7 +250,7 @@ export function Inspector() {
         <div className="min-w-0 flex-1">
           <p className="font-display text-lg leading-tight font-bold tracking-tight text-[var(--ink)]">{itemName(p.kind, p.settings)}</p>
           <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-            {w}×{d}m footprint · {cost ? formatSgdRange(Math.round(cost.low), Math.round(cost.high)) : "included"}
+            {w}×{d}m footprint
           </p>
         </div>
         <button

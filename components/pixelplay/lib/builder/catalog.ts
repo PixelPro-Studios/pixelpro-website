@@ -1,4 +1,3 @@
-import { RATES } from "@/components/pixelplay/lib/pricing/rates";
 import type { ItemKind, Layer, PlacementSettings, Rotation } from "@/components/pixelplay/lib/builder/types";
 
 export type Category = "stage" | "audio" | "lighting" | "extras";
@@ -17,8 +16,6 @@ export interface CatalogItem {
   rotatable: boolean;
   defaultRotation: Rotation;
   defaultSettings: PlacementSettings;
-  /** Short price hint for the palette card. */
-  priceHint: string;
 }
 
 export const CATEGORY_LABELS: Record<Category, string> = {
@@ -43,8 +40,6 @@ export const STAGE_HEIGHTS = [0.4, 0.6, 0.8, 1.0];
 
 export const LIGHT_COLORS = ["#6aa8ff", "#14d4b8", "#c58bff", "#ffb347", "#ff8fa3", "#fff1d6"];
 
-const from = (n: number) => `from $${n.toLocaleString("en-SG")}`;
-
 export const CATALOG: Record<ItemKind, CatalogItem> = {
   stage: {
     kind: "stage",
@@ -57,7 +52,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: false,
     defaultRotation: 0,
     defaultSettings: { width: 6, depth: 3, height: 0.6 },
-    priceHint: from(RATES.stagePackageClamp.low),
   },
   led: {
     kind: "led",
@@ -70,7 +64,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 0,
     defaultSettings: { width: 4, height: 2, screenType: "indoor_led" },
-    priceHint: `$${RATES.indoorLedPerSqm.low}/m²`,
   },
   speaker: {
     kind: "speaker",
@@ -83,7 +76,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 0,
     defaultSettings: {},
-    priceHint: from(Math.round(RATES.paBySpeakerCount[2].low / 2)),
   },
   sub: {
     kind: "sub",
@@ -96,7 +88,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 0,
     defaultSettings: {},
-    priceHint: from(RATES.subwooferEach.low),
   },
   mic: {
     kind: "mic",
@@ -109,7 +100,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 0,
     defaultSettings: { mic: "handheld" },
-    priceHint: from(RATES.micEach.low),
   },
   par: {
     kind: "par",
@@ -122,7 +112,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 180,
     defaultSettings: { color: "#ffb347" },
-    priceHint: from(RATES.parEach.low),
   },
   truss: {
     kind: "truss",
@@ -135,7 +124,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 0,
     defaultSettings: { length: 6 },
-    priceHint: from(RATES.movingHeadTrussBase.low),
   },
   mover: {
     kind: "mover",
@@ -149,7 +137,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 180,
     defaultSettings: { color: "#6aa8ff" },
-    priceHint: from(RATES.movingHeadEach.low),
   },
   fog: {
     kind: "fog",
@@ -162,7 +149,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 0,
     defaultSettings: {},
-    priceHint: from(RATES.fogMachine.low),
   },
   photobooth: {
     kind: "photobooth",
@@ -175,7 +161,6 @@ export const CATALOG: Record<ItemKind, CatalogItem> = {
     rotatable: true,
     defaultRotation: 0,
     defaultSettings: { booth: "traditional" },
-    priceHint: from(RATES.polaroid.low),
   },
 };
 

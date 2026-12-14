@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import HeroPixelSpotlight from "@/components/HeroPixelSpotlight";
 import { allReviews, waLink } from "../_v2/data";
-import { Accordion, Arrow, ArrowLink, Badge, FloatingWa, PeekCarousel, type PeekItem, StripGallery, WaComposer, Stars, WaIcon, reduced, useInView, useReveal } from "../_v3/parts";
+import { Accordion, Arrow, ArrowLink, Badge, FloatingWa, PeekCarousel, type PeekItem, PromoGallery, WaComposer, Stars, WaIcon, reduced, useInView, useReveal } from "../_v3/parts";
 
 const WA_TEXT = "Hi PixelPro, I'd like a quote for an event (from your website).\nDate: \nVenue: \nEvent name & type: \nWhat you need: ";
 const WA = waLink(WA_TEXT);
@@ -210,7 +210,7 @@ function IgEmbed() {
   );
 }
 
-/* Promotions: shown in the strip gallery. `meta` is the small white label on the open card. */
+/* Promotions: shown one at a time in the promo gallery. */
 const PROMOS: PeekItem[] = [
   /* Jovin's three promotion artworks (25 Nov); each card opens its promotion page */
   { art: true, bg: "#7d1b18", meta: "Christmas promotion", title: "Christmas 2026 Promotion", cta: "Explore Festive Packages", href: "/promotions/christmas-av-packages-singapore/", gear: [], img: "/promotions/christmas-2026-promotion.webp", alt: "Christmas 2026 Promotion: from $888 plus 10% off additional AV rentals" },
@@ -278,10 +278,10 @@ export default function HomeV3() {
         </div>
       </section>
 
-      {/* Promotions: a strip gallery, so it does not look the same as the events carousel above (Abel + Jovin, 19 Nov). Opens the next card every 6 s. */}
+      {/* Promotions: one artwork at a time, so it does not look the same as the events carousel above (Abel + Jovin, 19 Nov). Fades to the next every 6 s. */}
       <section className="v3-sheet v3-sheet-charcoal" aria-labelledby="promo-h">
         <div className="v3-wrap">
-          <StripGallery items={PROMOS} heading="Promotions" headingId="promo-h" label="Promotions" noun="promotion" auto={6000} />
+          <PromoGallery items={PROMOS} heading="Promotions" headingId="promo-h" label="Promotions" noun="promotion" auto={6000} />
         </div>
       </section>
 

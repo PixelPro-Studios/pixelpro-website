@@ -18,7 +18,7 @@ function lightingPackage(pars: number, movers: number): LightingPackage {
 }
 
 /**
- * The grid is the source of truth; the rule engine and price estimator still
+ * The grid is the source of truth; the rule engine still
  * speak PlayConfig. This folds what's on the floor back into that shape, and
  * carries the placements along so the 3D scenes can draw them where they are.
  */

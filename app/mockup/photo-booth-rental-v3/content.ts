@@ -1,3 +1,4 @@
+// Live since 8 Dec 2026 (Jovin approved all three pages, 7 Dec 11:30 PM).
 // MOCKUP by Rankr (7 Dec 2026). Photo booth rental, a new service page in Design 2, laid out like the approved service pages.
 // Plan row (Free-otion, M2 "Photo booth rental"): instant prints guests take home, custom layouts with the logo and event branding,
 // AI photo booth on request, MOE school events, add a photographer and an LED wall. Don't say: 360 photo booths.
@@ -44,14 +45,6 @@ const PB_PROJECTS: Project[] = [
     title: "Graduates at the booth",
     spec: ["Camera and screen", "Instant prints"],
     line: "Between takes at the graduation. The booth's camera and screen sat beside the backdrop, and each print came out on the spot.",
-  },
-  {
-    img: "/portfolio-jobs/photo-booth-rental_photographer-covering-the-ceremony.webp",
-    alt: "A PixelPro photographer kneeling in the aisle to photograph a speaker at a graduation ceremony",
-    tag: "Add a photographer",
-    title: "A photographer for the ceremony",
-    spec: ["Event photographer", "Edited photos"],
-    line: "At the same graduation, our photographer covered the speeches and the ceremony while the booth ran, and the edited photos went to the organisers after the event.",
   },
   {
     img: "/portfolio-jobs/photo-booth-rental_crew-running-the-booth-at-a-beach-party.webp",

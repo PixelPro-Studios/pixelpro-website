@@ -97,7 +97,7 @@ export function useInView<T extends HTMLElement>(threshold = 0.4) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const o = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold });
+    const o = new IntersectionObserver((es) => setInView(es[es.length - 1].isIntersecting), { threshold }); // last entry: a busy page delivers several at once
     o.observe(el);
     return () => o.disconnect();
   }, [threshold]);
@@ -211,10 +211,10 @@ export function PeekCarousel({ items, label, noun = "item", fill = false, auto =
   );
 }
 
-/* Strip gallery: the open card is wide, the others stand next to it as thin photo strips.
-   Arrows sit under the cards, centred, like the events carousel. Click a strip, swipe, or use the arrow keys.
-   `auto`: open the next card every `auto` ms while on screen; stops on hover or focus. (Promotions, Abel + Jovin, 19 Nov) */
-export function StripGallery({ items, heading, headingId, label, noun = "item", auto = 0 }: { items: PeekItem[]; heading: React.ReactNode; headingId: string; label: string; noun?: string; auto?: number }) {
+/* Promo gallery: every artwork sits in the same spot at the same size, and the next one fades in over it.
+   Jovin, 14 Dec: "keep the image the same size static not expanding", "keep the auto changing". Arrows, swipe or arrow keys also change it.
+   `auto`: show the next one every `auto` ms while on screen; stops on hover or focus. */
+export function PromoGallery({ items, heading, headingId, label, noun = "item", auto = 0 }: { items: PeekItem[]; heading: React.ReactNode; headingId: string; label: string; noun?: string; auto?: number }) {
   const n = items.length;
   const [i, setI] = useState(0);
   const go = (k: number) => setI(((k % n) + n) % n);
@@ -229,14 +229,13 @@ export function StripGallery({ items, heading, headingId, label, noun = "item", 
   }, [i, auto, hold, seen, n]);
   return (
     <div ref={box} aria-roledescription="carousel" aria-label={label} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
-      <div className="v3-strip-head" data-rv>
+      <div className="v3-promo-head" data-rv>
         <h2 id={headingId} className="v3-h2">
           {heading}
         </h2>
       </div>
       <div
-        className={`v3-strips ${items.every((it) => it.art) ? "is-art" : ""}`}
-        style={{ "--n": n } as React.CSSProperties}
+        className="v3-promos"
         data-rv
         tabIndex={0}
         onKeyDown={(e) => (e.key === "ArrowRight" ? go(i + 1) : e.key === "ArrowLeft" ? go(i - 1) : null)}
@@ -260,33 +259,17 @@ export function StripGallery({ items, heading, headingId, label, noun = "item", 
           return (
             <article
               key={it.title}
-              className={`v3-strip ${on ? "is-on" : ""}`}
+              className={`v3-promo ${on ? "is-on" : ""}`}
               aria-roledescription="slide"
               aria-label={`${k + 1} of ${n}: ${it.title}`}
-              aria-current={on}
-              onClick={() => !on && !dragged.current && go(k)}
+              aria-hidden={!on}
             >
-              {/* artwork card (PixelPro's own promo art, words in the image): no shade or text on top, the whole card is the link */}
-              {it.art ? (
-                <a className="v3-strip-art" href={it.href} aria-label={`${it.title}: ${it.cta ?? "find out more"}`} tabIndex={on ? 0 : -1} style={it.bg ? { background: it.bg } : undefined} onClick={(e) => (!on || dragged.current) && e.preventDefault()}>
-                  <Image src={it.img} alt={on ? it.alt : ""} fill sizes="(min-width: 1240px) 1100px, 100vw" className="v3-art" />
-                  {/* button back on the art (Jovin, 25 Nov: "should we put back this button"); a span, as the whole card is already the link */}
-                  {it.cta && <span className="v3-card-cta v3-strip-art-cta" aria-hidden>{it.cta} <Arrow /></span>}
-                </a>
-              ) : (
-              <Image src={it.img} alt={on ? it.alt : ""} fill sizes="(min-width: 1240px) 1100px, 100vw" className="v3-cover v3-photo" style={it.pos ? { objectPosition: it.pos } : undefined} />
-              )}
-              {!it.art && <div className="v3-strip-shade" aria-hidden />}
-              {!it.art && <div className="v3-strip-text" aria-hidden={!on}>
-                <p className="v3-strip-pill">{it.meta ?? noun}</p>
-                <h3 className="v3-card-title">{it.title}</h3>
-                {it.line && <p className="v3-card-line">{it.line}</p>}
-                {it.href && (
-                  <a className="v3-card-cta" href={it.href} tabIndex={on ? 0 : -1} onClick={(e) => dragged.current && e.preventDefault()}>
-                    {it.cta ?? "Read more"} <Arrow />
-                  </a>
-                )}
-              </div>}
+              {/* PixelPro's own promo art with the words in the image, so the whole card is the link */}
+              <a href={it.href} aria-label={`${it.title}: ${it.cta ?? "find out more"}`} tabIndex={on ? 0 : -1} draggable={false} style={it.bg ? { background: it.bg } : undefined} onClick={(e) => dragged.current && e.preventDefault()}>
+                <Image src={it.img} alt={it.alt} width={1440} height={920} sizes="(min-width: 960px) 880px, 100vw" draggable={false} />
+                {/* button on the art (Jovin, 25 Nov: "should we put back this button"); a span, as the whole card is already the link */}
+                {it.cta && <span className="v3-card-cta v3-promo-cta" aria-hidden>{it.cta} <Arrow /></span>}
+              </a>
             </article>
           );
         })}
