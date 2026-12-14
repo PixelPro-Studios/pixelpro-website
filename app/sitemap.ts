@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/events/dinner-and-dance-av", changeFrequency: "monthly", priority: 0.8 },
     { path: "/events/town-hall-sound-system", changeFrequency: "monthly", priority: 0.8 },
     { path: "/events/speech-day-sound-system", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/events/roadshow-led-screen-rental", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/events/last-minute-sound-system-rental", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/photography", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/videography", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/photo-booth-rental", changeFrequency: "monthly", priority: 0.8 },
