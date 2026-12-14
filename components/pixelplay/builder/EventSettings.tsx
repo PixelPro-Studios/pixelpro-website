@@ -22,19 +22,15 @@ export const EVENT_EMOJI: Record<EventType, string> = {
   outdoor_fow: "🎪",
 };
 
-const sgd = (n: number) => `$${n.toLocaleString("en-SG")}`;
-
-/** Event type, guests and budget — the knobs that sit outside the room itself. */
+/** Event type and guests — the knobs that sit outside the room itself. */
 export function EventFields({
   type,
   pax,
-  budget,
   onChange,
 }: {
   type: EventType;
   pax: number;
-  budget: number;
-  onChange: (patch: { type?: EventType; pax?: number; budgetSgd?: number }) => void;
+  onChange: (patch: { type?: EventType; pax?: number }) => void;
 }) {
   return (
     <div className="space-y-5">
@@ -72,22 +68,6 @@ export function EventFields({
           step={10}
           value={pax}
           onChange={(e) => onChange({ pax: Number(e.target.value) })}
-          className="w-full accent-[var(--accent)]"
-        />
-      </label>
-
-      <label className="block">
-        <span className="mb-2 flex items-baseline justify-between text-[0.8125rem] font-semibold text-[var(--ink)]">
-          Budget (per day)
-          <span className="font-mono text-sm tabular-nums">{sgd(budget)}</span>
-        </span>
-        <input
-          type="range"
-          min={1000}
-          max={40000}
-          step={500}
-          value={budget}
-          onChange={(e) => onChange({ budgetSgd: Number(e.target.value) })}
           className="w-full accent-[var(--accent)]"
         />
       </label>
@@ -154,7 +134,7 @@ export function EventSettingsButton() {
             </select>
           </label>
           <div className="mt-5">
-            <EventFields type={event.type} pax={event.pax} budget={event.budgetSgd} onChange={setEvent} />
+            <EventFields type={event.type} pax={event.pax} onChange={setEvent} />
           </div>
         </div>
       ) : null}

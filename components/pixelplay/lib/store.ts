@@ -125,7 +125,7 @@ function derive(venueId: string, event: EventSetup, placements: Placement[]) {
   };
 }
 
-const initialEvent: EventSetup = { type: "corporate_launch", pax: 150, budgetSgd: 10000 };
+const initialEvent: EventSetup = { type: "corporate_launch", pax: 150 };
 
 let toastSeq = 0;
 

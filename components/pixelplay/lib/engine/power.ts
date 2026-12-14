@@ -1,6 +1,17 @@
 import type { CheckResult, PlayConfig } from "@/components/pixelplay/lib/types";
-import { POWER_DRAW_W } from "@/components/pixelplay/lib/pricing/rates";
 import { wantsScreenRental } from "@/components/pixelplay/lib/types";
+
+/** Approximate watt draws for power sufficiency (planning only). */
+const POWER_DRAW_W = {
+  indoorLedPerSqm: 400,
+  outdoorLedPerSqm: 700,
+  speakerEach: 650,
+  subEach: 1000,
+  parEach: 400,
+  movingHeadEach: 650,
+  fogMachine: 1200,
+  projector: 400,
+} as const;
 
 export function estimatePowerDrawW(config: PlayConfig): number {
   const { screen, audio, lighting } = config;

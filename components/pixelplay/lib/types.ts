@@ -134,20 +134,6 @@ export interface PlayConfig {
   placements?: Placement[];
 }
 
-export interface PriceLine {
-  id: string;
-  label: string;
-  lowSgd: number;
-  highSgd: number;
-}
-
-export interface PriceEstimate {
-  lines: PriceLine[];
-  lowSgd: number;
-  highSgd: number;
-  disclaimer: string;
-}
-
 export function totalMicCount(audio: AudioConfig): number {
   return audio.handheldCount + audio.headsetCount + audio.rostrumCount;
 }

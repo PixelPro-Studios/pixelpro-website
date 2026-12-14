@@ -4,7 +4,6 @@ import { Stars } from "@/components/pixelplay/builder/Hud";
 import { Icon, ItemIcon } from "@/components/pixelplay/builder/icons";
 import { useInsights } from "@/components/pixelplay/builder/useInsights";
 import { WhatsAppForm } from "@/components/pixelplay/lead/WhatsAppForm";
-import { PriceRange } from "@/components/pixelplay/pricing/PriceRange";
 import { trackPlan } from "@/components/pixelplay/lib/analytics";
 import { CATALOG } from "@/components/pixelplay/lib/builder/catalog";
 import type { ItemKind } from "@/components/pixelplay/lib/builder/types";
@@ -18,7 +17,7 @@ export function QuoteDialog() {
   const setOpen = usePlayStore((s) => s.setQuoteOpen);
   const config = usePlayStore((s) => s.config);
   const placements = usePlayStore((s) => s.placements);
-  const { price, insights } = useInsights();
+  const { insights } = useInsights();
 
   const kit = useMemo(() => {
     const counts = new Map<ItemKind, number>();
@@ -30,7 +29,6 @@ export function QuoteDialog() {
     if (!open) return;
     trackPlan("quote_open", {
       config,
-      price: { lowSgd: price.lowSgd, highSgd: price.highSgd },
       score: insights.score,
     });
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -43,7 +41,7 @@ export function QuoteDialog() {
   if (!open) return null;
 
   function downloadSpec() {
-    const spec = buildSpecText(config, runSufficiencyEngine(config), price);
+    const spec = buildSpecText(config, runSufficiencyEngine(config));
     const blob = new Blob([spec], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -91,7 +89,6 @@ export function QuoteDialog() {
                 ))}
               </div>
             </div>
-            <PriceRange estimate={price} />
             <button
               type="button"
               onClick={downloadSpec}

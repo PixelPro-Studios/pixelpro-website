@@ -1,4 +1,4 @@
-import type { PlayConfig, PriceEstimate, CheckResult } from "@/components/pixelplay/lib/types";
+import type { PlayConfig, CheckResult } from "@/components/pixelplay/lib/types";
 import {
   effectiveStageHeightM,
   hasStageFootprint,
@@ -6,7 +6,6 @@ import {
   totalMicCount,
   wantsScreenRental,
 } from "@/components/pixelplay/lib/types";
-import { formatSgdRange } from "@/components/pixelplay/lib/pricing/estimate";
 import { recommendMixer } from "@/components/pixelplay/lib/engine/audio";
 
 const POWER_LABEL: Record<PlayConfig["venue"]["power"], string> = {
@@ -19,7 +18,6 @@ const POWER_LABEL: Record<PlayConfig["venue"]["power"], string> = {
 export function buildSpecText(
   config: PlayConfig,
   checks: CheckResult[],
-  price: PriceEstimate,
 ): string {
   const mixer = recommendMixer(config);
   const lines: string[] = [
@@ -81,13 +79,6 @@ export function buildSpecText(
     lines.push(`  [${c.status.toUpperCase()}] (${c.category}) ${c.message}`);
     if (c.suggested) lines.push(`           → ${c.suggested}`);
   }
-
-  lines.push("", "INDICATIVE PRICE (non-binding)");
-  for (const l of price.lines) {
-    lines.push(`  ${l.label}: ${formatSgdRange(l.lowSgd, l.highSgd)}`);
-  }
-  lines.push(`  TOTAL: ${formatSgdRange(price.lowSgd, price.highSgd)}`);
-  lines.push(`  ${price.disclaimer}`);
 
   return lines.join("\n");
 }

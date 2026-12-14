@@ -126,7 +126,7 @@ export function evaluateLed(config: PlayConfig): CheckResult[] {
       id: "led-engineer",
       category: "led",
       status: "warn",
-      message: "Walls above 3m tall usually need professional engineer endorsement (approx. $500+).",
+      message: "Walls above 3m tall usually need professional engineer endorsement.",
       suggested: "Budget for PE endorsement and proper ground support / flown structure.",
     });
   }
