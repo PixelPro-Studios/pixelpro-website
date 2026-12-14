@@ -47,14 +47,6 @@ const PB_PROJECTS: Project[] = [
     line: "Between takes at the graduation. The booth's camera and screen sat beside the backdrop, and each print came out on the spot.",
   },
   {
-    img: "/portfolio-jobs/photo-booth-rental_photographer-covering-the-ceremony.webp",
-    alt: "A PixelPro photographer kneeling in the aisle to photograph a speaker at a graduation ceremony",
-    tag: "Add a photographer",
-    title: "A photographer for the ceremony",
-    spec: ["Event photographer", "Edited photos"],
-    line: "At the same graduation, our photographer covered the speeches and the ceremony while the booth ran, and the edited photos went to the organisers after the event.",
-  },
-  {
     img: "/portfolio-jobs/photo-booth-rental_crew-running-the-booth-at-a-beach-party.webp",
     alt: "PixelPro crew running the photo booth at a university party, with the printer and laptop on a flight case beside the backdrop and two studio lights",
     tag: "Run by our crew",
