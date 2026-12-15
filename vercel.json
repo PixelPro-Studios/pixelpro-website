@@ -8,6 +8,7 @@
     { "source": "/our-packages{/}?", "destination": "/services/", "permanent": true },
     { "source": "/our-projects{/}?", "destination": "/portfolio/", "permanent": true },
     { "source": "/singapore-youth-festival-2021-syf-videography{/}?", "destination": "/portfolio/", "permanent": true },
-    { "source": "/blog/promotion-charity-singapore-led-walls-event{/}?", "destination": "/promotions/promotion-charity-singapore-led-walls-event/", "permanent": true }
+    { "source": "/blog/promotion-charity-singapore-led-walls-event{/}?", "destination": "/promotions/promotion-charity-singapore-led-walls-event/", "permanent": true },
+    { "source": "/plan-your-setup{/}?", "destination": "/tools/event-planner/", "permanent": true }
   ]
 }

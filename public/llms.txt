@@ -32,7 +32,7 @@
 
 - Home: https://www.pixelprostudios.sg/
 - Services: https://www.pixelprostudios.sg/services/
-- Event Planner (plan a setup in 3D): https://www.pixelprostudios.sg/plan-your-setup/
+- Event Planner (plan a setup in 3D): https://www.pixelprostudios.sg/tools/event-planner/
 - Portfolio: https://www.pixelprostudios.sg/portfolio/
 - About: https://www.pixelprostudios.sg/about/
 - Blog: https://www.pixelprostudios.sg/blog/

@@ -1,10 +1,10 @@
-// PixelPlay, PixelPro's own event planner, live since 14 Dec 2026. Page: app/mockup/plan-your-setup/PlanYourSetup.tsx; tool: components/pixelplay.
+// PixelPlay, PixelPro's own event planner, live since 14 Dec 2026 (moved from /plan-your-setup/ on 15 Dec; vercel.json redirects the old URL). Page: app/mockup/plan-your-setup/PlanYourSetup.tsx; tool: components/pixelplay.
 import type { Metadata } from "next";
 import JsonLd, { breadcrumbJsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import PlanYourSetup from "@/app/mockup/plan-your-setup/PlanYourSetup";
 
-const path = "/plan-your-setup";
+const path = "/tools/event-planner";
 
 export const metadata: Metadata = pageMetadata({
   title: "Event Planner: See Your Setup in 3D",

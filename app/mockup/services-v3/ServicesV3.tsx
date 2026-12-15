@@ -124,7 +124,7 @@ export default function ServicesV3() {
               </p>
               <div className="v3-links v3-cta2-links">
                 <ArrowLink href="tel:+6588605489">Prefer to talk? Call +65 8860 5489</ArrowLink>
-                <ArrowLink href="/plan-your-setup/">Plan your setup in 3D</ArrowLink>
+                <ArrowLink href="/tools/event-planner/">Plan your setup in 3D</ArrowLink>
                 <ArrowLink href="/services/deck">Download our services deck</ArrowLink>
               </div>
             </div>

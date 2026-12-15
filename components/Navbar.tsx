@@ -10,7 +10,7 @@ import { track } from "@/lib/analytics";
 const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Our Work", href: "/portfolio" },
-  { name: "Event Planner", href: "/plan-your-setup" },
+  { name: "Event Planner", href: "/tools/event-planner" },
   { name: "About Us", href: "/about" },
   { name: "Promotions", href: "/promotions" },
   { name: "Blog", href: "/blog" },
