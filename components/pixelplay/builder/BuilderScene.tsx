@@ -518,7 +518,12 @@ function BuilderControls({ itemsRef }: { itemsRef: RefObject<THREE.Group | null>
       if (s.drag) s.endDrag();
     };
 
+    // In a page box (InlinePlanner) the planner only takes the wheel and keys after a click
+    // inside it, so scrolling past it and typing elsewhere on the page still work.
+    const idle = () => el.closest("[data-pp-inline]")?.getAttribute("data-pp-active") === "0";
+
     const onWheel = (e: WheelEvent) => {
+      if (idle()) return;
       e.preventDefault();
       userMoved.current = true;
       const before = zoomGoal.current;
@@ -543,7 +548,7 @@ function BuilderControls({ itemsRef }: { itemsRef: RefObject<THREE.Group | null>
 
     const onKey = (e: KeyboardEvent) => {
       const s = store.getState();
-      if (s.walkMode || s.phase !== "build" || s.quoteOpen || isTyping(e)) return;
+      if (s.walkMode || s.phase !== "build" || s.quoteOpen || isTyping(e) || idle()) return;
       const mod = e.metaKey || e.ctrlKey;
       const key = e.key.toLowerCase();
       if (mod && key === "z") {

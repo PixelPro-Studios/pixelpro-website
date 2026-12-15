@@ -1,6 +1,10 @@
 "use client";
-// The tool itself lives in components/pixelplay (source: PixelPro-Studios/pixelplay). It opens full screen, so this page stays light.
+// The tool itself lives in components/pixelplay (source: PixelPro-Studios/pixelplay).
+// Computers with a mouse plan inside the page (InlinePlanner); phones and tablets open it full screen (PlannerLauncher).
+// Either way the 3D code only downloads when someone starts, so the page stays light.
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { InlinePlanner, START_EVENT } from "@/components/pixelplay/InlinePlanner";
 import { PlannerLauncher } from "@/components/pixelplay/PlannerLauncher";
 import { waLink } from "../_v2/data";
 import { ArrowLink, Badge, FloatingWa, WaComposer, WaIcon, useReveal } from "../_v3/parts";
@@ -14,8 +18,26 @@ const STEPS = [
   { img: "/planner/send.webp", alt: "Sending an event plan to PixelPro on WhatsApp", h: "Send it to us", p: "WhatsApp opens with your plan written out. Press send, and we'll reply with a quotation." },
 ];
 
+// a big screen and a mouse: dragging in a box on a phone fights the page scroll
+function useInlinePlanner() {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
+    setOk(m.matches);
+    const on = () => setOk(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return ok;
+}
+
+const SHOT = (
+  <Image src="/planner/planner.webp" alt="PixelPro event planner with a stage, LED wall, speakers and lighting in a 3D hall" width={1600} height={1000} priority quality={75} sizes="(min-width: 1200px) 1120px, 100vw" />
+);
+
 export default function PlanYourSetup() {
   useReveal();
+  const inline = useInlinePlanner();
   return (
     <main className="v3">
       <FloatingWa wa={WA} endId="quote" />
@@ -28,15 +50,30 @@ export default function PlanYourSetup() {
             Place your stage, LED wall, sound and lighting in a 3D room and see how it all fits. It&apos;s free, with no sign-up.
           </p>
           <div className="v3-btns v3-rise" style={{ animationDelay: "140ms" }}>
-            <PlannerLauncher className="v3-btn pl-start">Start planning</PlannerLauncher>
+            {inline ? (
+              <button
+                type="button"
+                className="v3-btn pl-start"
+                onClick={() => {
+                  document.getElementById("planner")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  window.dispatchEvent(new Event(START_EVENT));
+                }}
+              >
+                Start planning
+              </button>
+            ) : (
+              <PlannerLauncher className="v3-btn pl-start">Start planning</PlannerLauncher>
+            )}
             <a href={WA} target="_blank" rel="noopener noreferrer" className="v3-btn v3-btn-line">
               <WaIcon /> WhatsApp us instead
             </a>
           </div>
         </div>
-        <PlannerLauncher className="pl-shot v3-rise">
-          <Image src="/planner/planner.webp" alt="PixelPro event planner with a stage, LED wall, speakers and lighting in a 3D hall" width={1600} height={1000} priority quality={75} sizes="(min-width: 1200px) 1120px, 100vw" />
-        </PlannerLauncher>
+        {inline ? (
+          <InlinePlanner id="planner" className="pl-inline v3-rise" poster={SHOT} />
+        ) : (
+          <PlannerLauncher className="pl-shot v3-rise">{SHOT}</PlannerLauncher>
+        )}
       </header>
 
       <section className="v3-sheet v3-sheet-charcoal" aria-labelledby="steps-h">

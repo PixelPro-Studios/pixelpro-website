@@ -78,7 +78,7 @@ function ToolButton({
   );
 }
 
-function TopBar({ canWalk, onExit }: { canWalk: boolean; onExit: () => void }) {
+function TopBar({ canWalk, onExit, onExpand }: { canWalk: boolean; onExit: () => void; onExpand?: () => void }) {
   const undo = usePlayStore((s) => s.undo);
   const redo = usePlayStore((s) => s.redo);
   const canUndo = usePlayStore((s) => s.past.length > 0);
@@ -132,9 +132,16 @@ function TopBar({ canWalk, onExit }: { canWalk: boolean; onExit: () => void }) {
             <Icon name="walk" />
           </ToolButton>
         ) : null}
-        <ToolButton label="Close planner" onClick={onExit}>
-          <Icon name="close" />
-        </ToolButton>
+        {/* Inside the page there is nothing to close, so the corner button opens full screen instead. */}
+        {onExpand ? (
+          <ToolButton label="Full screen" onClick={onExpand} showLabel>
+            <Icon name="fit" />
+          </ToolButton>
+        ) : (
+          <ToolButton label="Close planner" onClick={onExit}>
+            <Icon name="close" />
+          </ToolButton>
+        )}
       </div>
     </header>
   );
@@ -262,7 +269,12 @@ function useMediaQuery(q: string): boolean {
   return match;
 }
 
-export function BuilderShell({ onExit }: { onExit: () => void }) {
+/**
+ * `inline`: the planner sits in a box on the page (InlinePlanner) instead of full screen.
+ * Then the corner button calls `onExpand`, the setup screen has no close button,
+ * and the walkthrough waits for full screen (it needs the whole window).
+ */
+export function BuilderShell({ onExit, inline = false, onExpand }: { onExit: () => void; inline?: boolean; onExpand?: () => void }) {
   const phase = usePlayStore((s) => s.phase);
   const selectedId = usePlayStore((s) => s.selectedId);
   const walkMode = usePlayStore((s) => s.walkMode);
@@ -270,11 +282,11 @@ export function BuilderShell({ onExit }: { onExit: () => void }) {
   const setWalkMode = usePlayStore((s) => s.setWalkMode);
   const desktop = useMediaQuery("(min-width: 1024px)");
   // Pointer Lock has no touch equivalent, so only offer the walkthrough with a mouse.
-  const canWalk = useMediaQuery("(min-width: 1024px) and (pointer: fine)");
+  const canWalk = useMediaQuery("(min-width: 1024px) and (pointer: fine)") && !inline;
 
   return (
-    <div className="builder-app flex h-dvh flex-col overflow-hidden">
-      <TopBar canWalk={canWalk} onExit={onExit} />
+    <div className={`builder-app flex flex-col overflow-hidden ${inline ? "h-full" : "h-dvh"}`}>
+      <TopBar canWalk={canWalk} onExit={onExit} onExpand={inline ? onExpand : undefined} />
 
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {desktop ? <Palette /> : null}
@@ -314,7 +326,7 @@ export function BuilderShell({ onExit }: { onExit: () => void }) {
 
       <DragChip />
       <QuoteDialog />
-      {phase === "setup" ? <SetupScreen onExit={onExit} /> : null}
+      {phase === "setup" ? <SetupScreen onExit={inline ? undefined : onExit} /> : null}
       {walkMode ? <WalkMode config={config} onExit={() => setWalkMode(false)} /> : null}
     </div>
   );

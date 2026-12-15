@@ -39,7 +39,7 @@ function RoomSwatch({ l, d, outdoor }: { l: number; d: number; outdoor: boolean 
 }
 
 /** "Level select": pick the room and the occasion, then start building. */
-export function SetupScreen({ onExit }: { onExit: () => void }) {
+export function SetupScreen({ onExit }: { onExit?: () => void }) {
   const current = usePlayStore((s) => s.venueId);
   const currentEvent = usePlayStore((s) => s.event);
   const hasLayout = usePlayStore((s) => s.placements.length > 0);
@@ -59,9 +59,11 @@ export function SetupScreen({ onExit }: { onExit: () => void }) {
       <div className="mx-auto flex min-h-full max-w-5xl items-center px-3 py-4 sm:px-6">
         <div className="animate-step-in card w-full overflow-hidden shadow-[var(--shadow-lg)]">
           <div className="dot-grid relative border-b border-[var(--line)] bg-gradient-to-br from-[var(--accent-softer)] to-transparent px-5 py-6 sm:px-8">
-            <button type="button" onClick={onExit} aria-label="Close planner" className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--ink-subtle)] hover:text-[var(--ink)]">
-              <Icon name="close" />
-            </button>
+            {onExit ? (
+              <button type="button" onClick={onExit} aria-label="Close planner" className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--ink-subtle)] hover:text-[var(--ink)]">
+                <Icon name="close" />
+              </button>
+            ) : null}
             <p className="font-silkscreen text-[11px] text-[var(--accent-ink)]">PIXELPLAY · NEW LAYOUT</p>
             <h1 className="font-pixel mt-1 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
               Build your event, block by block

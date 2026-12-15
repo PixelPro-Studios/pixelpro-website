@@ -128,9 +128,13 @@ export function DragChip() {
   useEffect(() => {
     if (drag?.mode !== "new") return;
     const el = ref.current;
-    if (el) el.style.transform = `translate(${drag.startX + 12}px, ${drag.startY + 12}px)`;
+    // Inside the page box (InlinePlanner), "fixed" is measured from the box, not the window.
+    const box = el?.closest("[data-pp-contain]")?.getBoundingClientRect();
+    const ox = (box?.left ?? 0) - 12;
+    const oy = (box?.top ?? 0) - 12;
+    if (el) el.style.transform = `translate(${drag.startX - ox}px, ${drag.startY - oy}px)`;
     const move = (e: PointerEvent) => {
-      if (ref.current) ref.current.style.transform = `translate(${e.clientX + 12}px, ${e.clientY + 12}px)`;
+      if (ref.current) ref.current.style.transform = `translate(${e.clientX - ox}px, ${e.clientY - oy}px)`;
     };
     document.body.style.userSelect = "none";
     window.addEventListener("pointermove", move);
