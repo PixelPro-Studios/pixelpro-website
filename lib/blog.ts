@@ -22,9 +22,21 @@ export type BlogPostMeta = {
   relatedServices: RelatedService[];
 };
 
+export type BlogFaq = { q: string; a: string };
+
 export type BlogPost = BlogPostMeta & {
   content: string;
+  /** Optional `faqs` front matter: feeds the post's FAQPage schema. Keep the same questions in the post body. */
+  faqs: BlogFaq[];
 };
+
+function parseFaqs(data: Record<string, unknown>): BlogFaq[] {
+  const raw = data.faqs;
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(
+    (f): f is BlogFaq => !!f && typeof f === "object" && typeof (f as BlogFaq).q === "string" && typeof (f as BlogFaq).a === "string",
+  );
+}
 
 function getMdxFiles(): string[] {
   if (!fs.existsSync(postsDirectory)) {
@@ -80,6 +92,7 @@ export function getPostBySlug(slug: string): BlogPost {
     imageAlt: typeof data.imageAlt === "string" ? data.imageAlt : undefined,
     relatedServices: parseRelatedServices(data as Record<string, unknown>),
     content,
+    faqs: parseFaqs(data as Record<string, unknown>),
   };
 }
 

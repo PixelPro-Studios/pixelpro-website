@@ -8,6 +8,7 @@ import MdxContent from "@/components/blog/MdxContent";
 import JsonLd, {
   blogPostingJsonLd,
   breadcrumbJsonLd,
+  faqPageJsonLd,
 } from "@/components/JsonLd";
 import { getPostBySlug, getPostSlugs } from "@/lib/blog";
 import { DEFAULT_OG_IMAGE, pageMetadata } from "@/lib/seo";
@@ -93,6 +94,9 @@ export default async function BlogPostPage({ params }: PageProps) {
           { name: post.title, path: `/blog/${slug}` },
         ])}
       />
+      {post.faqs.length > 0 ? (
+        <JsonLd data={faqPageJsonLd(post.faqs.map((f) => ({ question: f.q, answer: f.a })))} />
+      ) : null}
       <main className="min-h-screen pt-32 pb-16 px-4 md:px-8 bg-gradient-to-b from-brand-black from-70% to-brand-silver/10">
         <BlogPostMotion>
           <Link
