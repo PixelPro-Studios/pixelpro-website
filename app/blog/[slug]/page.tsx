@@ -11,7 +11,7 @@ import JsonLd, {
   breadcrumbJsonLd,
   faqPageJsonLd,
 } from "@/components/JsonLd";
-import { getPostBySlug, getPostSlugs } from "@/lib/blog";
+import { getMdxPostSlugs, getPostBySlug } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 
 type PageProps = {
@@ -19,7 +19,7 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }));
+  return getMdxPostSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -69,7 +69,7 @@ function formatDate(date: string) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const slugs = getPostSlugs();
+  const slugs = getMdxPostSlugs();
 
   if (!slugs.includes(slug)) {
     notFound();

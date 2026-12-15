@@ -20,6 +20,8 @@ export type BlogPostMeta = {
   image?: string;
   imageAlt?: string;
   relatedServices: RelatedService[];
+  /** "custom" = the post has its own page in app/blog/<slug>/ (see getMdxPostSlugs). */
+  layout?: "custom";
 };
 
 export type BlogFaq = { q: string; a: string };
@@ -69,8 +71,17 @@ function parseRelatedServices(data: Record<string, unknown>): RelatedService[] {
     .filter((item): item is RelatedService => item !== null);
 }
 
+/** Every post, for the blog list and sitemap. */
 export function getPostSlugs(): string[] {
   return getMdxFiles().map((file) => file.replace(/\.mdx?$/, ""));
+}
+
+/**
+ * Posts drawn by app/blog/[slug] from their MDX body. A post with `layout: custom` in its front
+ * matter has its own page at app/blog/<slug>/page.tsx; its .mdx file only feeds the blog list.
+ */
+export function getMdxPostSlugs(): string[] {
+  return getPostSlugs().filter((slug) => getPostBySlug(slug).layout !== "custom");
 }
 
 export function getPostBySlug(slug: string): BlogPost {
@@ -91,6 +102,7 @@ export function getPostBySlug(slug: string): BlogPost {
     image: typeof data.image === "string" ? data.image : undefined,
     imageAlt: typeof data.imageAlt === "string" ? data.imageAlt : undefined,
     relatedServices: parseRelatedServices(data as Record<string, unknown>),
+    layout: data.layout === "custom" ? "custom" : undefined,
     content,
     faqs: parseFaqs(data as Record<string, unknown>),
   };
