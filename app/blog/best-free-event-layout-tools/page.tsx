@@ -32,18 +32,19 @@ type Tool = {
 
 const tools: Tool[] = [
   {
-    name: "MyVenueHQ floor plan maker",
-    href: "https://myvenuehq.com/",
-    bestFor: "A seating plan without signing up",
+    name: "PixelPro event layout planner",
+    href: "/tools/event-layout-planner/",
+    ours: true,
+    bestFor: "Stage, LED wall and sound, and who hears clearly",
     free: "Free",
-    account: "Only to save or share",
-    threeD: "Walk the plan in 3D",
-    seating: "Yes",
-    stageAv: "Not listed",
-    paidFrom: "Venue plan $49/month",
+    account: "No",
+    threeD: "Yes, plus a walk-through on a computer",
+    seating: "No",
+    stageAv: "Yes, with a sound map",
+    paidFrom: "Free",
     description: [
-      "Of the seating tools we checked, this is the only one you can use without an account. You sign up, free, only when you want to save or share the plan.",
-      "You draw the room to scale in 2D, walk it in 3D, and the seat count updates as you add tables. It's built for venues, so the demo shows round tables, a dance floor and a bar. Stage and AV items aren't listed.",
+      "This one is ours. You pick a room close to your venue, from a school hall to a hotel ballroom, set your guest count and start from a suggested setup. Then you drag in the stage, LED wall, speakers, subwoofers, microphones and lights. As you place speakers, a sound map colours the floor from strong to quiet, and a score shows how many guests hear clearly.",
+      "When you're done, WhatsApp opens with your plan written out, ready to send to us. You can also download it as a text file. There are no tables or chairs, so it won't help with a seating plan. The rooms are typical sizes based on common Singapore venues, not exact copies of them.",
     ],
   },
   {
@@ -62,19 +63,18 @@ const tools: Tool[] = [
     ],
   },
   {
-    name: "PixelPro event layout planner",
-    href: "/tools/event-layout-planner/",
-    ours: true,
-    bestFor: "Stage, LED wall and sound, and who hears clearly",
+    name: "MyVenueHQ floor plan maker",
+    href: "https://myvenuehq.com/",
+    bestFor: "A quick table layout, no sign-up",
     free: "Free",
-    account: "No",
-    threeD: "Yes, plus a walk-through on a computer",
-    seating: "No",
-    stageAv: "Yes, with a sound map",
-    paidFrom: "Free",
+    account: "Only to save or share",
+    threeD: "Walk the plan in 3D",
+    seating: "Yes",
+    stageAv: "Not listed",
+    paidFrom: "Venue plan $49/month",
     description: [
-      "This one is ours. You pick a room close to your venue, from a school hall to a hotel ballroom, set your guest count and start from a suggested setup. Then you drag in the stage, LED wall, speakers, subwoofers, microphones and lights. As you place speakers, a sound map colours the floor from strong to quiet, and a score shows how many guests hear clearly.",
-      "When you're done, WhatsApp opens with your plan written out, ready to send to us. You can also download it as a text file. There are no tables or chairs, so it won't help with a seating plan. The rooms are typical sizes based on common Singapore venues, not exact copies of them.",
+      "MyVenueHQ mainly sells software to venues; its paid Venue plan is $49 a month. The floor plan maker is a free tool on its site, and it's the only seating tool we checked that works without an account. You sign up, free, only to save or share the plan.",
+      "It's a drawing tool, not an event planner. You draw the room to scale in 2D, walk it in 3D, and the seat count updates as you add tables. The demo shows round tables, a dance floor and a bar. Stage and AV items aren't listed.",
     ],
   },
   {
@@ -145,7 +145,7 @@ const faqs = [
   {
     question: "What is the best free event layout software?",
     answer:
-      "It depends on which layout you are drawing. For a seating plan, MyVenueHQ's free floor plan maker needs no account, and Cvent Event Diagramming (formerly Social Tables) has a small free plan. For the stage, LED wall and sound, our free event layout planner shows in 3D where your guests will hear clearly. None of the free tools we checked does both.",
+      "It depends on which layout you are drawing. For the stage, LED wall and sound, our free event layout planner shows in 3D where your guests will hear clearly. For a seating plan, Cvent Event Diagramming (formerly Social Tables) has a small free plan, and MyVenueHQ's free floor plan maker needs no account. None of the free tools we checked does both.",
   },
   {
     question: "Is there a free version of Social Tables?",
@@ -251,7 +251,7 @@ export default function BestFreeEventLayoutToolsPage() {
             <aside className="mt-12 rounded-2xl border-l-2 border-brand-blue bg-brand-charcoal/60 px-6 py-6 md:px-8">
               <Eyebrow>Quick answer</Eyebrow>
               <p className="mt-4 text-lg leading-relaxed text-brand-off-white/85">
-                For a free seating plan, start with <strong className="font-semibold text-brand-off-white">MyVenueHQ</strong>, which needs no account, or <strong className="font-semibold text-brand-off-white">Cvent Event Diagramming</strong> (formerly Social Tables), which has a small free plan. For the stage, LED wall and sound, our <Link href="/tools/event-layout-planner/" className="font-semibold text-brand-off-white underline decoration-brand-blue underline-offset-4">event layout planner</Link> is free with no sign-up and shows where your guests will hear clearly. None of the free tools we checked does both.
+                For the stage, LED wall and sound, our <Link href="/tools/event-layout-planner/" className="font-semibold text-brand-off-white underline decoration-brand-blue underline-offset-4">event layout planner</Link> is free with no sign-up and shows where your guests will hear clearly. For the seating plan, use <strong className="font-semibold text-brand-off-white">Cvent Event Diagramming</strong> (formerly Social Tables), which has a small free plan, or <strong className="font-semibold text-brand-off-white">MyVenueHQ</strong>'s free floor plan maker, which needs no account. None of the free tools we checked does both.
               </p>
             </aside>
           </div>
@@ -336,7 +336,7 @@ export default function BestFreeEventLayoutToolsPage() {
           <div className="mx-auto max-w-3xl space-y-5 px-4 text-lg font-light leading-relaxed text-brand-off-white/80 md:px-8">
             <Eyebrow>One event, two tools</Eyebrow>
             <h2 className="font-display text-3xl leading-tight text-brand-off-white md:text-4xl">A company dinner usually needs both plans</h2>
-            <p>We'd draw the seating in MyVenueHQ or Cvent, using the venue's floor plan for the room size. Then we'd plan the stage, LED wall and speakers in our <Link href="/tools/event-layout-planner/" className="text-brand-off-white underline decoration-brand-blue underline-offset-4">event layout planner</Link> with the same guest count, and check the sound map over the back tables.</p>
+            <p>We'd draw the seating in Cvent or MyVenueHQ, using the venue's floor plan for the room size. Then we'd plan the stage, LED wall and speakers in our <Link href="/tools/event-layout-planner/" className="text-brand-off-white underline decoration-brand-blue underline-offset-4">event layout planner</Link> with the same guest count, and check the sound map over the back tables.</p>
             <p>The step that matters more than either tool comes last: send both plans to your AV team and the venue, with the venue name. Pillars, a low ceiling, loading access and where the power points are all change what's possible on the day, and none of the free tools shows them.</p>
           </div>
         </section>
