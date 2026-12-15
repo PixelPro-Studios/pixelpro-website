@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { EditorialThumbnail } from "@/components/blog/EditorialThumbnail";
 import { motion } from "framer-motion";
 import type { BlogPostMeta } from "@/lib/blog";
 
@@ -32,17 +32,10 @@ export default function BlogPostCard({
         href={`/blog/${post.slug}/`}
         className="flex h-full flex-col overflow-hidden bg-brand-charcoal/30 border border-white/5 rounded-2xl hover:bg-brand-charcoal/50 hover:border-white/10 transition-all duration-300 group"
       >
-        {post.image && (
-          <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden border-b border-white/5 bg-brand-black">
-            <Image
-              src={post.image}
-              alt={post.imageAlt ?? post.title}
-              fill
-              className="object-cover object-top"
-              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            />
-          </div>
-        )}
+        {/* every post gets the same made-in-code thumbnail, photo or not (Abel, 15 Dec: like Lullaflex) */}
+        <div className="shrink-0 border-b border-white/5 transition-transform duration-500 ease-out group-hover:scale-[1.015]">
+          <EditorialThumbnail title={post.title} slug={post.slug} />
+        </div>
         <div className="flex flex-1 flex-col p-6">
           <time
             dateTime={post.date}

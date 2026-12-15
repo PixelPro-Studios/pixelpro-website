@@ -5,13 +5,14 @@ import { notFound } from "next/navigation";
 import CTA from "@/components/CTASection";
 import BlogPostMotion from "@/components/blog/BlogPostMotion";
 import MdxContent from "@/components/blog/MdxContent";
+import { EditorialThumbnail } from "@/components/blog/EditorialThumbnail";
 import JsonLd, {
   blogPostingJsonLd,
   breadcrumbJsonLd,
   faqPageJsonLd,
 } from "@/components/JsonLd";
 import { getPostBySlug, getPostSlugs } from "@/lib/blog";
-import { DEFAULT_OG_IMAGE, pageMetadata } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -28,7 +29,8 @@ export async function generateMetadata({
 
   try {
     const post = getPostBySlug(slug);
-    const ogImage = post.image ?? DEFAULT_OG_IMAGE;
+    // share image made at build time by ./opengraph-image.tsx (same design as the on-page thumbnail)
+    const ogImage = `/blog/${slug}/opengraph-image`;
     return {
       ...pageMetadata({
         title: post.metaTitle ?? post.title,
@@ -121,6 +123,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             </p>
             <p className="text-sm text-brand-silver/70">{post.author}</p>
           </header>
+
+          <EditorialThumbnail title={post.title} slug={slug} className="mb-12 rounded-2xl border border-white/5" />
 
           {post.image && (
             <div className="relative mb-12 mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/5">

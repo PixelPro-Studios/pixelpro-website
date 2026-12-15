@@ -1,4 +1,7 @@
 {
+  "headers": [
+    { "source": "/blog/:slug/opengraph-image", "headers": [{ "key": "Content-Type", "value": "image/png" }] }
+  ],
   "redirects": [
     { "source": "/5-reasons-why-live-stream-will-flourish-your-business{/}?", "destination": "/services/videography/", "permanent": true },
     { "source": "/how-live-streaming-can-empower-your-organisation{/}?", "destination": "/services/videography/", "permanent": true },
