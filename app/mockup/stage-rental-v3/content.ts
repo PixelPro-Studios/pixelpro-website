@@ -130,7 +130,7 @@ export const c: ServiceV2Content = {
     { q: "Do you provide steps and guardrails?", a: "Steps come with the stage. Guardrails aren't included as standard, but we arrange them when your stage needs them." },
     { q: "Can the skirting match our theme?", a: "Black skirting is standard. We can arrange other colours on request." },
     { q: "I'm not technical. What do I need to do?", a: "Tell us your programme and the venue. We plan the size and height with you, set up the stage before your guests arrive and manage the dismantling after your event." },
-    { q: "Can you supply the stage, screen and sound together?", a: "Yes. Our AV team takes care of everything from LED walls and staging to sound, so there's just one team to liaise with, one quotation and one payment to settle.", link: { label: "AV rental", href: "/services/av-systems/" } },
+    { q: "Can you supply the stage, screen and sound together?", a: "Yes. Our AV team takes care of everything from LED walls and staging to sound, so there's just one team to liaise with, one quotation and one payment to settle.", link: { label: "Sound system rental", href: "/services/sound-system-rental/" } },
     { q: "How far ahead should I book?", a: "At least two to four weeks for standard events. We also take urgent requests: our WhatsApp is available 24/7, or give us a call." },
     { q: "Are you registered on GeBIZ?", a: "Yes. We are a GeBIZ-registered vendor listed on GeBIZ Mall, and we support purchases through GeBIZ and SAP Ariba, as well as e-invoicing." },
     { q: "Do you cover all of Singapore?", a: "Yes, island-wide. We deliver and set up the stage, and manage the dismantling after your event." },
