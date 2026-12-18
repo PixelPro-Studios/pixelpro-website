@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { track } from "@/lib/analytics";
@@ -10,7 +10,6 @@ import { track } from "@/lib/analytics";
 const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Our Work", href: "/portfolio" },
-  { name: "Event Planner", href: "/tools/event-layout-planner" },
   { name: "About Us", href: "/about" },
   { name: "Promotions", href: "/promotions" },
   { name: "Blog", href: "/blog" },
@@ -179,6 +178,27 @@ export default function Navbar() {
                             </Link>
                           </motion.div>
                         ))}
+
+                        {/* Event planner as a full-width button under the links (Jovin, 18 Dec) */}
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.1 + navLinks.length * 0.1, duration: 0.5 }}
+                          whileTap={{ y: 2, scale: 0.98 }}
+                          className="pt-4 md:pt-6"
+                        >
+                          <Link
+                            href="/tools/event-layout-planner/"
+                            onClick={() => {
+                              toggleMenu();
+                              track('nav_link_clicked', { link_name: 'Plan Your Event', href: '/tools/event-layout-planner/' });
+                            }}
+                            className="group flex w-full items-center justify-between rounded-xl bg-brand-off-white px-5 py-3.5 font-montserrat text-base font-semibold text-brand-black transition-colors duration-300 hover:bg-white cursor-pointer"
+                          >
+                            <span>Plan Your Event</span>
+                            <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </Link>
+                        </motion.div>
                       </div>
 
                       {/* Right Column: Contact Form */}
