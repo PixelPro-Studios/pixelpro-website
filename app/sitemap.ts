@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/events/speech-day-sound-system", changeFrequency: "monthly", priority: 0.8 },
     { path: "/events/roadshow-led-screen-rental", changeFrequency: "monthly", priority: 0.8 },
     { path: "/events/last-minute-sound-system-rental", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/events/school-hall-sound-system", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/events/led-wall-rental-for-graduation", changeFrequency: "monthly", priority: 0.8 },
     { path: "/tools/event-layout-planner", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/photography", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/videography", changeFrequency: "monthly", priority: 0.8 },
