@@ -4,6 +4,14 @@ import { type Project, waLink } from "../_v2/data";
 
 const CM_PROJECTS: Project[] = [
   {
+    img: "/portfolio-jobs/confidence-monitor_monitor-on-the-floor-facing-the-stage.webp",
+    alt: "A confidence monitor on the floor in front of a conference stage, tilted up towards the rostrum",
+    tag: "Conference · Ballroom",
+    title: "On the floor, facing the speaker",
+    spec: ["AV for the performances"],
+    line: "The small screen on the carpet shows the same slide as the big one. From the stage, a speaker only has to glance down. We provided the AV for the performances at this conference.",
+  },
+  {
     img: "/portfolio-jobs/confidence-monitor_four-minute-countdown-beside-the-slides.webp",
     alt: "A four-minute countdown beside the slides on a PixelPro LED wall at a university demo day",
     tag: "Demo day · University",
@@ -47,7 +55,7 @@ export const c: ServiceV2Content = {
       { title: "Reliable & Professional Service", copy: "Trusted by corporate organisations, educational institutions, government agencies and event organisers, PixelPro Studios is committed to reliable equipment, responsive communication and professional event execution." },
     ],
   },
-  work: { title: "Screens and timers we've run", showLines: true, projects: CM_PROJECTS },
+  work: { title: "Monitors and timers at our events", showLines: true, projects: CM_PROJECTS },
   story: {
     title: "What should be on it?",
     paragraphs: [

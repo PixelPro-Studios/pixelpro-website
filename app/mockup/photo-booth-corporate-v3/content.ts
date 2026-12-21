@@ -4,6 +4,24 @@ import { type Project, waLink } from "../_v2/data";
 
 const PC_PROJECTS: Project[] = [
   {
+    img: "/portfolio-jobs/roadshow-led-screen-rental_cny-photo-booth-in-a-mall.webp",
+    alt: "PixelPro's photo booth at a brand's Chinese New Year event in a mall, with studio lights and guests queuing",
+    tag: "Brand event · Mall",
+    title: "A brand's CNY event in a mall",
+    spec: ["Photo booth", "Studio lights", "Festive backdrop"],
+    line: "A pet brand's Chinese New Year event. We ran the booth in front of a festive backdrop, and owners queued with their pets for a photo.",
+    pos: "50% 75%",
+  },
+  {
+    img: "/portfolio-jobs/photo-booth-corporate_themed-set-at-a-pet-brand-market.webp",
+    alt: "PixelPro's camera and studio lights in front of a market-themed set, with two guests posing with their dogs",
+    tag: "Brand event · Themed set",
+    title: "A village market photo set",
+    spec: ["Photo booth", "Studio lights"],
+    line: "Another event for a pet brand, this time with a market theme. We set up our camera and lights in front of the set, and the dogs got their own spot in the photo.",
+    pos: "50% 60%",
+  },
+  {
     img: "/portfolio-jobs/photo-booth-corporate_guests-at-the-booth-with-a-live-preview.webp",
     pos: "40% 22%",
     low: true,
@@ -14,30 +32,12 @@ const PC_PROJECTS: Project[] = [
     line: "Guests at a party for a university's student founders. Their photo came up on the laptop as soon as it was taken, and the print followed.",
   },
   {
-    img: "/portfolio-jobs/roadshow-led-screen-rental_cny-photo-booth-in-a-mall.webp",
-    alt: "PixelPro's photo booth at a brand's Chinese New Year event in a mall, with studio lights and guests queuing",
-    tag: "Brand event · Mall",
-    title: "A brand's CNY event in a mall",
-    spec: ["Photo booth", "Studio lights", "Festive backdrop"],
-    line: "A pet brand's Chinese New Year event. We ran the booth in front of a festive backdrop, and owners queued with their pets for a photo.",
-    pos: "50% 75%",
-  },
-  {
     img: "/portfolio-jobs/photo-booth-rental_crew-running-the-booth-at-a-beach-party.webp",
     alt: "PixelPro crew running a photo booth, with the camera, laptop and printer on a flight case beside the backdrop",
     tag: "Run by our crew",
     title: "Someone always at the booth",
     spec: ["Crew on site", "Printer on site"],
     line: "Our crew takes the photos, checks each print and keeps the queue moving, so nobody from your team has to stand there.",
-  },
-  {
-    img: "/portfolio-jobs/photo-booth-rental_founders-posing-at-a-beach-party.webp",
-    alt: "A big group of guests posing together at a PixelPro photo booth backdrop",
-    tag: "Group photos",
-    title: "Room for the whole team",
-    spec: ["Group shots", "Lighting"],
-    line: "Colleagues rarely come to a booth alone. With the camera set back from the backdrop, a whole team can squeeze into one print.",
-    pos: "50% 100%",
   },
 ];
 
