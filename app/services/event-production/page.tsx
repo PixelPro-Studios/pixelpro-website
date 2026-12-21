@@ -11,7 +11,7 @@ import { c } from "@/app/mockup/event-production-v3/content";
 
 const title = "Corporate Event Production Company Singapore | AV & Stage";
 const description =
-  "Event production company in Singapore for corporate, school and public events. LED walls, sound, stage, lighting and crew on one quotation. GeBIZ-registered.";
+  "Corporate event production company in Singapore, also for school and public events. LED walls, sound, stage, lighting and crew on one quotation. GeBIZ-registered.";
 const path = "/services/event-production";
 
 export const metadata: Metadata = pageMetadata({

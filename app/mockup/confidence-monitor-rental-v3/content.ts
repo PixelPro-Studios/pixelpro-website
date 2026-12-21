@@ -52,7 +52,7 @@ export const c: ServiceV2Content = {
     title: "What should be on it?",
     paragraphs: [
       "Most speakers want the slide the audience is seeing. It tells them the click worked, and they carry on.",
-      "Someone giving a long or technical talk may prefer their notes or the next slide. Panels and pitches rarely need slides at all: a large countdown is enough.",
+      "Someone giving a long or technical talk may prefer their notes or the next slide. For a panel discussion, a large countdown is often enough.",
       "Ask your speakers a few days before the event. If each one wants something different, tell us the order and our crew will change it between talks.",
     ],
   },

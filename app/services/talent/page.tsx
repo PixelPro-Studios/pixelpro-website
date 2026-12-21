@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
   title,
   description,
   path,
-  ogImage: "/portfolio-jobs/talent_dj-and-the-national-day-crowd.webp",
+  ogImage: "/portfolio-av-audio/pixelpro-studios-sound-system-rental-singapore-6.jpg",
 });
 
 export default function TalentPage() {

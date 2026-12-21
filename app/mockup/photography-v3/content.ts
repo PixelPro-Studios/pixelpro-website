@@ -55,8 +55,8 @@ export const c: ServiceV2Content = {
   wa: waLink("Hi PixelPro, I'd like a quote for event photography (from your photography page).\nDate: \nVenue: \nEvent name & type: \nHours of coverage: \nNumber of guests: \nNumber of photographers (if known): \nCorporate headshots: Yes/No\nPhotos needed on the same day: Yes/No\nIndoor or outdoor: "),
   eyebrow: "Event photography · Singapore",
   h1: "Event Photography in Singapore",
-  subhead: "Capturing the Energy, Emotion and Storytelling of Every Moment",
-  intro: "Event photography in Singapore for corporate events, conferences, schools and community programmes. Our photographers combine candid and planned shots, so you get the award handshakes as well as the laughter at the back of the room.",
+  subhead: "Event Photographers Who Work Around the Stage",
+  intro: "Event photography in Singapore for corporate events and school programmes. Our event photographers combine candid and planned shots, so you get the award handshakes as well as the laughter at the back of the room.",
   intro2: "Edited photos are often ready within a few days, depending on the scope. Need some the same day? We can provide quick selects on site.",
   hero: { img: "/portfolio-jobs/photography_photographer-taking-a-group-photo-on-stage.webp", alt: "Event photography in Singapore: a PixelPro photographer taking a group photo on stage in front of an LED wall", pos: "60% 45%" },
   seeWorkLabel: "See our photography",
@@ -125,7 +125,7 @@ export const c: ServiceV2Content = {
     intro: "Competitive Rates, Tailored to Your Event. At PixelPro Studios, we believe professional event photography should be accessible without compromising on quality or service reliability.",
     more: [
       "Our photography packages are customised according to your hours of coverage and the number of photographers.",
-      "For a single-room event, one photographer is often enough. If you have sessions running at the same time, we'll suggest how many you need.",
+      "For a single-room event, one event photographer is often enough. If you have sessions running at the same time, we'll suggest how many you need.",
     ],
     rows: [
       ["Hours of coverage", "A two-hour ceremony", "A full day, or several days"],

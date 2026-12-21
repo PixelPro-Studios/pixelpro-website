@@ -46,11 +46,11 @@ const EP_PROJECTS: Project[] = [
 ];
 
 export const c: ServiceV2Content = {
-  wa: waLink("Hi PixelPro, I'd like a quote for event production (from your event production page).\nDate: \nVenue: \nEvent name & type: \nNumber of event days: \nNumber of guests: \nWhat you need (LED wall, sound, stage, lighting, crew): \nIndoor or outdoor: "),
+  wa: waLink("Hi PixelPro, I'd like a quote for event production (from your event production page).\nDate: \nVenue: \nEvent name & type: \nNumber of rental days: \nNumber of guests: \nWhat you need (LED wall, sound, stage, lighting, crew): \nIndoor or outdoor: "),
   eyebrow: "Event production · Singapore",
-  h1: "Event Production Company in Singapore",
+  h1: "Corporate Event Production Company in Singapore",
   subhead: "From the Site Visit to the Final Dismantling",
-  intro: "Event production in Singapore for corporate, school, government and community events. We plan the LED wall, sound, stage and lighting around your programme, then set up, test and run them on the day.",
+  intro: "Corporate event production in Singapore, from town halls to award nights, and the same team for school and public events. We plan the LED wall, sound, stage and lighting around your programme, then set up, test and run them on the day.",
   intro2: "Everything comes on one quotation, with a dedicated technical lead overseeing the setup from planning to dismantling.",
   hero: { img: "/portfolio-jobs/event-production_crew-and-led-wall-at-marina-barrage.webp", alt: "Event production company in Singapore: the PixelPro crew in front of the outdoor LED wall at the National Day 2026 celebrations at Marina Barrage", pos: "50% 60%" },
   seeWorkLabel: "See events we've produced",
@@ -130,14 +130,13 @@ export const c: ServiceV2Content = {
     title: "Pricing Factor | What Affects the Quotation",
     intro: "Competitive Rental Rates, Tailored to Your Event. At PixelPro Studios, we believe professional event production should be accessible without compromising on quality or service reliability.",
     more: [
-      "Our quotations are customised according to the equipment you need, the number of event days, the crew on site, and your venue's access and setup hours.",
+      "Our quotations are customised according to the equipment you need, the number of rental days, the crew on site, and your venue's access and setup hours.",
       "If your budget is fixed, tell us the figure. We'll show you what it covers and what to leave out first.",
     ],
     rows: [
       ["Equipment", "Sound and one screen", "An LED wall, stage, lighting and sound together"],
-      ["Number of event days", "A half-day event", "Several days, or a repeat run"],
+      ["Number of rental days", "A single day", "Several days, or a repeat run"],
       ["Crew", "An operator for the event", "Extra stagehands, ushers and registration crew"],
-      ["Setup window", "The day before", "Overnight setup before the venue opens"],
       ["Outdoor needs", "An indoor venue with power", "Generators, and LEW or PE endorsements"],
     ],
     footer: "Share your event details with our team for a customised quotation with a clear breakdown of the equipment, crew and services.",
@@ -145,7 +144,7 @@ export const c: ServiceV2Content = {
   quote: {
     title: "Request an Event Production Quotation",
     intro: "Give us a call or drop us a WhatsApp message! Our WhatsApp is available 24/7, and we'll get back to you as soon as we can. For urgent enquiries, feel free to give us a call directly.",
-    checklist: ["Event date and timing", "Venue", "Number of event days", "Number of guests", "Draft programme or run sheet", "LED wall, sound, stage or lighting?", "Extra crew needed?", "Indoor or outdoor?"],
+    checklist: ["Event date and timing", "Venue", "Number of rental days", "Number of guests", "Draft programme or run sheet", "LED wall, sound, stage or lighting?", "Extra crew needed?", "Indoor or outdoor?"],
   },
   faqTitle: "Event production questions",
   faqs: [
@@ -155,7 +154,7 @@ export const c: ServiceV2Content = {
     { q: "Can you provide event crew as well?", a: "Yes. Besides our technical crew, we can arrange ushers, registration crew and stagehands. Tell us the roles and hours you need, and we'll add them to your quotation." },
     { q: "Can you handle generators and outdoor permits?", a: "Yes. We arrange generators and power distribution, with LEW and PE endorsements where required. We've done this for a junior college orientation at a public plaza, and coordinated the installation with the venue's management." },
     { q: "Do you work with event agencies?", a: "Yes. Agencies and organisers can use us as their AV team. We take the brief from you, quote the technical side and run it on site." },
-    { q: "How much does event production cost?", a: "We quote per event, because the price depends on the equipment, the number of event days, the crew and the venue's setup hours. Send us your programme and venue, and we'll reply with a setup and a quotation." },
+    { q: "How much does event production cost?", a: "We quote per event, because the price depends on the equipment, the number of rental days, the crew and the venue's setup hours. Send us your programme and venue, and we'll reply with a setup and a quotation." },
     { q: "How far ahead should I book?", a: "At least two to four weeks for standard events, and earlier for an outdoor event that needs permits. We also take urgent requests: our WhatsApp is available 24/7, or give us a call." },
     { q: "Are you registered on GeBIZ?", a: "Yes. We are a GeBIZ-registered vendor listed on GeBIZ Mall, and we support purchases through GeBIZ and SAP Ariba, as well as e-invoicing." },
   ],

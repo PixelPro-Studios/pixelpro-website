@@ -52,11 +52,11 @@ const TL_PROJECTS: Project[] = [
 export const c: ServiceV2Content = {
   wa: waLink("Hi PixelPro, I'd like a quote for entertainment (from your emcee and live band page).\nDate: \nVenue: \nEvent name & type: \nNumber of guests: \nWhat you need (emcee, DJ, live band, cultural performers): \nLanguage(s): \nLength of the performance: \nSound and stage needed: Yes/No\nIndoor or outdoor: "),
   eyebrow: "Emcees, DJs & live bands · Singapore",
-  h1: "Event Emcees, DJs & Live Bands in Singapore",
+  h1: "Corporate & Dinner and Dance Emcees in Singapore",
   subhead: "Elevating Events with Confidence and Professionalism",
-  intro: "We arrange emcees, DJs, live bands and cultural performers for dinner and dances and other events in Singapore, matched to your programme, your guests and the languages they speak.",
-  intro2: "Our AV team plans the sound, stage and cues around each act, so your performers can focus on the show.",
-  hero: { img: "/portfolio-jobs/talent_dj-and-the-national-day-crowd.webp", alt: "Emcees, DJs and live bands for events in Singapore: a DJ playing to the National Day 2026 crowd at Marina Barrage on PixelPro's sound system", pos: "55% 60%" },
+  intro: "We arrange emcees for corporate events and dinner and dances in Singapore, including bilingual hosts, matched to your programme, your guests and the languages they speak.",
+  intro2: "Need music too? We also arrange DJs, live bands and cultural performers, and our AV team plans the sound, stage and cues around each act.",
+  hero: { img: "/portfolio-av-audio/pixelpro-studios-sound-system-rental-singapore-6.jpg", alt: "Emcee for corporate events and dinner and dances in Singapore: a host with a handheld mic opening an event", pos: "50% 20%" },
   seeWorkLabel: "See performances we've supported",
   why: {
     title: "Why choose PixelPro Studios?",
@@ -137,7 +137,6 @@ export const c: ServiceV2Content = {
       ["Length of performance", "One short set", "Several sets, or a full evening"],
       ["Languages", "One language", "A bilingual or multilingual host"],
       ["Sound and stage", "A venue with its own stage and sound", "A stage, sound system and engineer from us"],
-      ["Date", "A quieter week", "Festive periods and year-end weekends"],
     ],
     footer: "Share your event details with our team for a customised quotation with a clear breakdown of the performers, equipment and on-site support.",
   },
