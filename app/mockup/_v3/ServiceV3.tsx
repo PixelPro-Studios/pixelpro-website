@@ -503,7 +503,6 @@ function Setup({ s, tone, wa }: { s: NonNullable<ServiceV2Content["setup"]>; ton
 /* ---------- slot 5: tabs for each kind of buyer ---------- */
 function Buyers({ b, tone }: { b: ServiceV2Content["buyers"]; tone: string }) {
   const [i, setI] = useState(0);
-  const cur = b.items[i];
   return (
     <section id="buyers" className={`v3-sheet ${tone}`} aria-labelledby="buyers-h">
       <div className="v3-wrap">
@@ -518,39 +517,33 @@ function Buyers({ b, tone }: { b: ServiceV2Content["buyers"]; tone: string }) {
               </button>
             ))}
           </div>
-          <div key={i} className="v3-buyer" role="tabpanel">
-            <div>
-              <h3 className="v3-h3" style={{ marginTop: 12 }}>
-                {cur.who}
-              </h3>
-              <p className="v3-body" style={{ marginTop: 14, maxWidth: "34em" }}>
-                {cur.copy}
-              </p>
-            </div>
-            {cur.links.length > 0 && (
-              <div className="v3-links">
-                {/* href "" = that page is not live yet: show the words, no link */}
-                {cur.links.map((l) =>
-                  l.href ? (
-                    <ArrowLink key={l.label} href={l.href}>
-                      {l.label}
-                    </ArrowLink>
-                  ) : (
-                    <span key={l.label} className="v3-alink">
-                      <span>{l.label}</span>
-                    </span>
-                  ),
-                )}
+          {b.items.map((it, k) => (
+            <div key={it.tab} className="v3-buyer" role="tabpanel" aria-label={it.tab} hidden={k !== i}>
+              <div>
+                <h3 className="v3-h3" style={{ marginTop: 12 }}>
+                  {it.who}
+                </h3>
+                <p className="v3-body" style={{ marginTop: 14, maxWidth: "34em" }}>
+                  {it.copy}
+                </p>
               </div>
-            )}
-          </div>
-        </div>
-        {/* every group stays in the page for search engines, even when its tab isn't open */}
-        <div className="v3-sr">
-          {b.items.map((it) => (
-            <p key={it.who}>
-              {it.who}: {it.copy}
-            </p>
+              {it.links.length > 0 && (
+                <div className="v3-links">
+                  {/* href "" = that page is not live yet: show the words, no link */}
+                  {it.links.map((l) =>
+                    l.href ? (
+                      <ArrowLink key={l.label} href={l.href}>
+                        {l.label}
+                      </ArrowLink>
+                    ) : (
+                      <span key={l.label} className="v3-alink">
+                        <span>{l.label}</span>
+                      </span>
+                    ),
+                  )}
+                </div>
+              )}
+            </div>
           ))}
         </div>
       </div>

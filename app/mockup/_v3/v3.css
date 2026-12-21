@@ -335,6 +335,7 @@
 
 /* who it's for */
 .v3-buyer { margin-top: 32px; display: grid; gap: 28px; align-items: end; padding: clamp(22px, 3vw, 40px); border-radius: 28px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px var(--line); animation: v3-rise 450ms var(--ease-out) both; }
+.v3-buyer[hidden] { display: none; }
 @media (min-width: 900px) { .v3-buyer { grid-template-columns: 1.3fr 1fr; gap: 56px; } }
 
 /* reviews: three cards that don't move */

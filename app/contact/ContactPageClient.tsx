@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Phone, Clock, MessageCircle, ArrowRight } from "lucide-react";
+import { Mail, Phone, Clock, MessageCircle, ArrowRight, ClipboardList } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 import { track } from "@/lib/analytics";
@@ -101,6 +101,17 @@ export default function ContactPage() {
 
   const workingHours = [
     { day: "Monday - Sunday", hours: "9:00 AM - 10:00 PM" },
+  ];
+
+  const quoteChecklist = [
+    "Event date",
+    "Venue",
+    "Number of guests",
+    "Indoor or outdoor",
+    "Start and end time",
+    "Screen size, if you know it",
+    "Stage size, if you need one",
+    "Whether you need a livestream",
   ];
 
   return (
@@ -241,6 +252,28 @@ export default function ContactPage() {
                   key="second-form"
                 />
               )}
+            </div>
+
+            {/* Quote checklist */}
+            <div className="bg-brand-charcoal/30 border border-white/5 rounded-3xl p-8 mt-8">
+              <div className="flex items-center gap-3 mb-6">
+                <ClipboardList className="w-7 h-7 text-brand-silver" />
+                <h2 className="text-2xl font-display text-brand-off-white">
+                  What to send us for a quote
+                </h2>
+              </div>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3 list-disc pl-5 text-brand-off-white marker:text-brand-silver">
+                {quoteChecklist.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="mt-6 pt-6 border-t border-white/5 text-brand-silver/70 text-sm">
+                Not sure about sizes? Try our{" "}
+                <Link href="/tools/event-layout-planner/" className="underline underline-offset-4 text-brand-off-white">
+                  free event planner
+                </Link>{" "}
+                and send us the layout.
+              </p>
             </div>
           </motion.div>
         </div>

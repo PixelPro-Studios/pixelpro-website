@@ -76,6 +76,10 @@ export default function AboutPage() {
               With affordable pricing, responsive communication and a team you can rely on, you can
               focus on your event while we look after the technical side.
             </p>
+            <p className="text-lg md:text-xl font-light text-justify">
+              We work directly with companies, schools and government agencies, and with event agencies
+              that need an AV team. We are a GeBIZ-registered vendor and bizSAFE Level 3 certified.
+            </p>
             <Image
               src="/portfolio-jobs/event-production_crew-and-led-wall-at-marina-barrage.webp"
               alt="The PixelPro crew in front of their LED wall at the National Day 2026 celebrations at Marina Barrage"
