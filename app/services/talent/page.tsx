@@ -9,9 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 import ServiceV3 from "@/app/mockup/_v3/ServiceV3";
 import { c } from "@/app/mockup/talent-v3/content";
 
-const title = "Emcee, DJ & Live Band for Events in Singapore";
+const title = "Corporate & Dinner and Dance Emcee Singapore | DJs, Bands";
 const description =
-  "Emcees, DJs, live bands and cultural performers for events in Singapore, matched to your guests and languages, with sound, stage and cues planned by our AV team.";
+  "Emcees for dinner and dances and corporate events in Singapore, plus DJs and live bands. Matched to your guests and languages, with sound and cues planned by us.";
 const path = "/services/talent";
 
 export const metadata: Metadata = pageMetadata({

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 import ServiceV3 from "@/app/mockup/_v3/ServiceV3";
 import { c } from "@/app/mockup/event-production-v3/content";
 
-const title = "Event Production Company Singapore | LED, Sound & Stage";
+const title = "Corporate Event Production Company Singapore | AV & Stage";
 const description =
   "Event production company in Singapore for corporate, school and public events. LED walls, sound, stage, lighting and crew on one quotation. GeBIZ-registered.";
 const path = "/services/event-production";

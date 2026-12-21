@@ -79,11 +79,11 @@ export const c: ServiceV2Content = {
     ],
   },
   included: {
-    title: "Our Photography Services",
+    title: "Our Event Photography Services",
     subtitle: "From the Shot List to the Edited Photos",
     intro: "We cover a wide range of photography needs, including:",
     items: [
-      "Corporate event coverage",
+      "Corporate event photography",
       "Product launches and brand activations",
       "Conferences, seminars and award ceremonies",
       "Community and grassroots events",

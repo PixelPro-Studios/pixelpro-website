@@ -52,9 +52,9 @@ const TL_PROJECTS: Project[] = [
 export const c: ServiceV2Content = {
   wa: waLink("Hi PixelPro, I'd like a quote for entertainment (from your emcee and live band page).\nDate: \nVenue: \nEvent name & type: \nNumber of guests: \nWhat you need (emcee, DJ, live band, cultural performers): \nLanguage(s): \nLength of the performance: \nSound and stage needed: Yes/No\nIndoor or outdoor: "),
   eyebrow: "Emcees, DJs & live bands · Singapore",
-  h1: "Emcees, DJs & Live Bands for Events in Singapore",
+  h1: "Event Emcees, DJs & Live Bands in Singapore",
   subhead: "Elevating Events with Confidence and Professionalism",
-  intro: "We arrange emcees, DJs, live bands and cultural performers for events in Singapore, matched to your programme, your guests and the languages they speak.",
+  intro: "We arrange emcees, DJs, live bands and cultural performers for dinner and dances and other events in Singapore, matched to your programme, your guests and the languages they speak.",
   intro2: "Our AV team plans the sound, stage and cues around each act, so your performers can focus on the show.",
   hero: { img: "/portfolio-jobs/talent_dj-and-the-national-day-crowd.webp", alt: "Emcees, DJs and live bands for events in Singapore: a DJ playing to the National Day 2026 crowd at Marina Barrage on PixelPro's sound system", pos: "55% 60%" },
   seeWorkLabel: "See performances we've supported",
@@ -80,7 +80,7 @@ export const c: ServiceV2Content = {
     title: "Entertainment We Arrange",
     subtitle: "From the Shortlist to the Sound Check",
     items: [
-      "Professional event emcees",
+      "Emcees for corporate events and dinner and dances",
       "Bilingual and multilingual hosts",
       "DJs for parties, activations and mall events",
       "Live bands and acoustic groups",
@@ -149,6 +149,7 @@ export const c: ServiceV2Content = {
   faqTitle: "Emcee, DJ and live band questions",
   faqs: [
     { q: "Can you arrange an emcee for our event?", a: "Yes. We arrange emcees for corporate events, dinners, roadshows and community programmes. Send us your run sheet and the languages your guests speak, and we'll suggest hosts who suit it." },
+    { q: "What does an emcee do at a dinner and dance?", a: "The emcee opens the night, introduces the speakers and runs the awards, the games and the lucky draw. They also watch the time, so the programme fits around the courses, and hand over to the band or DJ once the formal part is over." },
     { q: "Do you have bilingual emcees?", a: "We arrange bilingual and multilingual hosts. Tell us which languages you need, and which parts of the programme need both." },
     { q: "Can you arrange a live band?", a: "Yes, from solo musicians and acoustic groups to full bands. We also plan the stage, instrument mics and stage monitors the band needs, and run a sound check before guests arrive.", link: { label: "Sound system rental", href: "/services/sound-system-rental/" } },
     { q: "Do you supply the sound system for the DJ or band?", a: "Yes. We can set up the speakers, mixer, microphones and stage monitors, with a sound engineer mixing the show." },
