@@ -25,7 +25,7 @@ export const organization = {
   openingHours: "Mo-Su 09:00-22:00",
   openingHoursDisplay: "Monday–Sunday, 9am–10pm",
   description:
-    "One-stop partner for events, media, and AV productions in Singapore — sound systems, stage lighting, LED walls, photography, videography, and talent.",
+    "Event AV and media company in Singapore: LED walls, sound systems, stages, stage lighting, photography, videography, and talent.",
 } as const;
 
 /** Ensure path has a trailing slash (matches next.config trailingSlash: true). */

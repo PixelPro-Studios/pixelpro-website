@@ -76,7 +76,7 @@ export default function ContactPage() {
     {
       icon: MessageCircle,
       title: "WhatsApp",
-      description: "Quick responses for urgent inquiries",
+      description: "Quick responses for urgent enquiries",
       action: "Message Us",
       href: "https://wa.me/6588605489",
       detail: "+65 8860 5489",
@@ -84,7 +84,7 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: "Email",
-      description: "Request for detailed quotes and documentation",
+      description: "Request a detailed quotation or documents",
       action: "Send Email",
       href: "mailto:hello@pixelprostudios.sg",
       detail: "hello@pixelprostudios.sg",
@@ -117,7 +117,7 @@ export default function ContactPage() {
             Get in touch.
           </h1>
           <p className="text-xl text-brand-silver max-w-2xl mx-auto">
-            Ready to bring your event to life? Reach out and let's create a one-of-a-kind experience together.
+            Tell us your date, venue and what you need, and we'll get back to you with a quotation.
           </p>
         </div>
 
@@ -253,9 +253,8 @@ export default function ContactPage() {
           className="text-center"
         >
           <p className="text-brand-silver max-w-3xl mx-auto leading-relaxed">
-            Whether you need AV systems, photography, videography, or talent services, 
-            we're here to make your event seamless and unforgettable. Get in touch today 
-            and let's discuss how we can bring your vision to life.
+            Not sure what you need yet? Tell us about your event and we'll recommend a setup for
+            your venue and number of guests.
           </p>
         </motion.div>
       </motion.div>

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import CTA from "@/components/CTASection";
 import { motion } from "framer-motion";
 import { Film, Target, TrendingUp, Users, Lightbulb, Heart } from "lucide-react";
@@ -65,15 +67,26 @@ export default function AboutPage() {
             className="space-y-6 text-brand-off-white/90 leading-relaxed max-w-4xl mx-auto"
           >
             <p className="text-lg md:text-xl font-light text-justify">
-              Founded in 2019, PixelPro Studios was built from a deep passion in event productions. 
-              What started as two friends with a vision has grown into Singapore's one-stop event centre, 
-              delivering seamless event experiences.
+              PixelPro Studios started in 2019 with two friends and a passion for event production.
+              Today our team provides LED walls, sound, stages, lighting, photography, videography and
+              entertainment for events across Singapore.
             </p>
             <p className="text-lg md:text-xl font-light text-justify">
               We believe great events should be effortless for organisers and accessible for everyone. 
-              Affordable pricing, responsive communication, and our reliability guarantee mean you can 
-              focus on the vision of your event while we deliver smooth, professional experiences every. 
-              single. time.
+              With affordable pricing, responsive communication and a team you can rely on, you can
+              focus on your event while we look after the technical side.
+            </p>
+            <Image
+              src="/portfolio-jobs/event-production_crew-and-led-wall-at-marina-barrage.webp"
+              alt="The PixelPro crew in front of their LED wall at the National Day 2026 celebrations at Marina Barrage"
+              width={2000}
+              height={1253}
+              sizes="(min-width: 900px) 896px, 92vw"
+              className="w-full h-auto rounded-2xl"
+            />
+            <p className="text-lg md:text-xl font-light">
+              See <Link href="/services/" className="underline underline-offset-4">our services</Link> and{" "}
+              <Link href="/portfolio/" className="underline underline-offset-4">events we&apos;ve worked on</Link>.
             </p>
           </motion.div>
         </div>
@@ -90,7 +103,7 @@ export default function AboutPage() {
               What drives us
             </h2>
             <p className="text-lg md:text-xl text-brand-off-white/90 font-light leading-relaxed max-w-4xl mx-auto text-justify">
-              To make every event seamless and stress free by delivering reliable sound, lighting, 
+              To make every event smooth and stress-free by delivering reliable sound, lighting,
               visuals and media support. We focus on reliability, affordability and professional 
               execution for event organisers of any scale.
             </p>
@@ -109,7 +122,7 @@ export default function AboutPage() {
               What we stand for
             </h2>
             <p className="text-lg md:text-xl text-brand-off-white/90 font-light leading-relaxed max-w-4xl mx-auto text-justify">
-              To be Singapore's most trusted one stop event partner, known for reliability, 
+              To be Singapore's most trusted event partner, known for reliability,
               energy and consistently smooth event experiences across all communities and industries.
             </p>
           </div>

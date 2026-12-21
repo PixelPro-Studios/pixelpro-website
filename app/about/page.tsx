@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
-    "Learn about PixelPro Studios — founded in 2019 to deliver reliable AV, photography, videography, and talent for events across Singapore.",
+    "PixelPro Studios started in 2019 with two friends. Today our team provides AV, photography, videography and entertainment for events across Singapore.",
   path: "/about",
 });
 

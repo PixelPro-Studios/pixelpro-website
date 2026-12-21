@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     title:
       "LED Wall, Sound & AV Rental Singapore | PixelPro Studios",
     description:
-      "One-stop partner for events, media, and AV productions in Singapore.",
+      "LED wall, sound system and AV rental in Singapore, set up and run by our own crew. Also stage lighting, photography, videography and emcees.",
     images: [DEFAULT_OG_IMAGE],
     creator: "@pixelprostudiossg",
   },
