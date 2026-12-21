@@ -1,0 +1,155 @@
+// Event photography in Design 2, live since 21 Dec 2026. Route: app/services/photography.
+import type { ServiceV2Content } from "../_v2/ServiceV2";
+import { type Project, waLink } from "../_v2/data";
+
+const PH_PROJECTS: Project[] = [
+  {
+    img: "/portfolio-jobs/event-photography_guest-of-honour-eye-dotting.webp",
+    pos: "30% 0%",
+    low: true,
+    alt: "The guest of honour painting the eyes of a dragon head at the opening of a dragon boat festival, photographed by PixelPro",
+    tag: "Opening ceremony",
+    title: "The eye-dotting at a dragon boat festival",
+    spec: ["Guest of honour", "Opening ceremony"],
+    line: "The guest of honour dots the dragon's eyes to open a corporate dragon boat festival. It happens once, so our photographer has to be in position before it starts.",
+  },
+  {
+    img: "/portfolio-photo/Events/pixelpro-studios-event-photography-singapore-6.jpg",
+    pos: "50% 20%",
+    low: true,
+    alt: "Dinner guests taking a selfie together beside their table, photographed by PixelPro",
+    tag: "Company dinner",
+    title: "Between the courses",
+    spec: ["Candid shots", "Guests"],
+    line: "Guests taking a selfie at a dinner. Our photographer keeps moving around the tables when nothing is happening on stage, which is when shots like this turn up.",
+  },
+  {
+    img: "/portfolio-photo/Events/pixelpro-studios-event-photography-singapore-13.jpg",
+    pos: "50% 20%",
+    low: true,
+    alt: "A PixelPro photographer taking a corporate headshot against a grey backdrop with studio lights at an event",
+    tag: "Corporate headshots",
+    title: "Headshots at the event itself",
+    spec: ["Backdrop", "Studio lights"],
+    line: "We can set up a backdrop and lights in a corner of your venue, so staff get a proper headshot between sessions.",
+  },
+  {
+    img: "/portfolio-jobs/photography_photographer-at-a-company-sports-day.webp",
+    alt: "A PixelPro photographer standing by the pool at a company sports day, with teams in numbered shirts in front",
+    tag: "Company sports day",
+    title: "A sports day by the pool",
+    spec: ["Team bonding", "Outdoor"],
+    line: "A company sports day at a swimming pool. Our photographer stayed at the poolside with the teams, close enough to catch their reactions.",
+  },
+  {
+    img: "/portfolio-jobs/led-wall-graduation_photographer-at-a-jc-graduation.webp",
+    alt: "A PixelPro photographer kneeling in the aisle during a junior college graduation ceremony",
+    tag: "Graduation",
+    title: "A junior college graduation",
+    spec: ["Ceremony coverage", "Photo booth"],
+    line: "A junior college language programme's graduation. Our photographer covered the ceremony from the aisle while our photo booth printed keepsakes for the graduates.",
+  },
+];
+
+export const c: ServiceV2Content = {
+  wa: waLink("Hi PixelPro, I'd like a quote for event photography (from your photography page).\nDate: \nVenue: \nEvent name & type: \nHours of coverage: \nNumber of guests: \nNumber of photographers (if known): \nCorporate headshots: Yes/No\nPhotos needed on the same day: Yes/No\nIndoor or outdoor: "),
+  eyebrow: "Event photography · Singapore",
+  h1: "Event Photography in Singapore",
+  subhead: "Capturing the Energy, Emotion and Storytelling of Every Moment",
+  intro: "Event photography in Singapore for corporate events, conferences, schools and community programmes. Our photographers combine candid and planned shots, so you get the award handshakes as well as the laughter at the back of the room.",
+  intro2: "Edited photos are often ready within a few days, depending on the scope. Need some the same day? We can provide quick selects on site.",
+  hero: { img: "/portfolio-jobs/photography_photographer-taking-a-group-photo-on-stage.webp", alt: "Event photography in Singapore: a PixelPro photographer taking a group photo on stage in front of an LED wall", pos: "60% 45%" },
+  seeWorkLabel: "See our photography",
+  why: {
+    title: "Why choose PixelPro Studios?",
+    items: [
+      { title: "Must-Have Shots, Planned", copy: "Send us your programme and the people who matter. We list the shots you can't miss, such as the guest of honour, the award winners and the group photos, and plan where to stand for each." },
+      { title: "Photos While It's Still News", copy: "For PR or same-day posting, we can provide quick selects on site or shortly after the event. The full edited set follows." },
+      { title: "At Home Around a Stage", copy: "Fast movement and stage lighting are hard to photograph. Our photographers shoot for both, and can work alongside our AV team when we're running the stage too." },
+      { title: "Reliable & Professional Service", copy: "Trusted by corporate organisations, educational institutions, government agencies and event organisers, PixelPro Studios is committed to reliable equipment, responsive communication and professional event execution." },
+    ],
+  },
+  work: { title: "Events we've photographed", showLines: true, projects: PH_PROJECTS },
+  story: {
+    title: "The programme is only half of the story.",
+    paragraphs: [
+      "We photograph the key speeches, the stage highlights and your branding, because those are the photos your report and your press release will need. We also look for audience reactions, the venue before it fills up and the conversations over coffee.",
+      "Our photographers use professional full-frame cameras and lenses, so each photo stays sharp and true to colour in a dim ballroom or under stage lights.",
+      "For corporate settings, we keep the editing clean and consistent, so photos from the morning session and the evening dinner look like they belong to the same event.",
+    ],
+  },
+  included: {
+    title: "Our Photography Services",
+    subtitle: "From the Shot List to the Edited Photos",
+    intro: "We cover a wide range of photography needs, including:",
+    items: [
+      "Corporate event coverage",
+      "Product launches and brand activations",
+      "Conferences, seminars and award ceremonies",
+      "Community and grassroots events",
+      "Roadshows and mall events",
+      "Team bonding and company retreats",
+      "Media, PR and marketing content",
+      "Candid lifestyle photography",
+      "Group photos and VIP shots",
+      "On-site corporate headshots",
+    ],
+    more: { title: "More Than Photos", body: "Add an event videographer for a highlight film, or a photo booth so guests take a print home. Both can come from the same team." },
+  },
+  supportBlock: {
+    title: "Reliable Coverage From Start to Finish",
+    body: "Our photographer arrives before your guests to check the light, the stage and the shot list, and stays in touch with your organisers through the programme. If the run sheet changes on the day, let us know and we'll move with it.",
+  },
+  buyers: {
+    title: "Built around your kind of event",
+    items: [
+      { tab: "Corporate", who: "Corporate Events & Conferences", events: "Conferences, dinners, award nights", copy: "Speakers, panels, award winners and networking, photographed for your annual report, your intranet and your social media. Headshots can run in a corner during the breaks.", links: [{ label: "Dinner and dance AV", href: "/events/dinner-and-dance-av/" }] },
+      { tab: "Schools", who: "Schools & Universities", events: "Graduations, concerts, showcases", copy: "Every graduate on stage, every prize winner's handshake, and the class photo afterwards. We regularly work with MOE schools and understand their procurement processes.", links: [{ label: "LED wall for graduation", href: "/events/led-wall-rental-for-graduation/" }] },
+      { tab: "Community", who: "Community & Grassroots Events", events: "Festivals, screenings, outreach", copy: "Residents, volunteers and guests of honour at festivals and neighbourhood events, indoors or outdoors.", links: [{ label: "NDP 2026 at Marina Barrage", href: "/blog/ndp-2026-marina-barrage-live-screening/" }] },
+      { tab: "Brands", who: "Launches & Roadshows", events: "Product launches, mall events", copy: "Your product, your booth and the crowd around it, with quick selects during the event so your team can post while the roadshow is still on.", links: [{ label: "Roadshow LED screen rental", href: "/events/roadshow-led-screen-rental/" }] },
+    ],
+  },
+  steps: {
+    title: "Our Process: From Enquiry to Edited Photos",
+    items: [
+      ["Enquiry & Requirements", "Share your date, venue, programme and what the photos are for."],
+      ["Consultation & Planning", "We agree on the hours of coverage, the number of photographers and the must-have shots."],
+      ["Quotation & Confirmation", "Receive a customised quotation detailing the coverage and editing. Confirm your booking in accordance with the agreed payment terms."],
+      ["Photography on the Day", "Our photographer arrives early and covers the programme, with quick selects if you've asked for them."],
+      ["Editing & Delivery", "We edit the photos and send them to you by the date in your quotation."],
+    ],
+  },
+  reviews: ["f eli", "Candy Mak", "Jasmine Chye"],
+  pricing: {
+    title: "Pricing Factor | What Affects the Quotation",
+    intro: "Competitive Rates, Tailored to Your Event. At PixelPro Studios, we believe professional event photography should be accessible without compromising on quality or service reliability.",
+    more: [
+      "Our photography packages are customised according to your hours of coverage and the number of photographers.",
+      "For a single-room event, one photographer is often enough. If you have sessions running at the same time, we'll suggest how many you need.",
+    ],
+    rows: [
+      ["Hours of coverage", "A two-hour ceremony", "A full day, or several days"],
+      ["Photographers", "One photographer", "Two or more, for several rooms at once"],
+      ["Headshots", "Event coverage only", "A headshot corner with a backdrop and lights"],
+      ["Turnaround", "Standard editing time", "Quick selects on the same day"],
+      ["Add-ons", "Photos only", "Videography or a photo booth"],
+    ],
+    footer: "Share your event details with our team for a customised quotation with a clear breakdown of the coverage, photographers and editing.",
+  },
+  quote: {
+    title: "Request an Event Photography Quotation",
+    intro: "Give us a call or drop us a WhatsApp message! Our WhatsApp is available 24/7, and we'll get back to you as soon as we can. For urgent enquiries, feel free to give us a call directly.",
+    checklist: ["Date and timing", "Venue", "Hours of coverage", "Number of guests", "Draft programme", "Must-have shots", "Corporate headshots?", "Photos needed the same day?"],
+  },
+  faqTitle: "Event photography questions",
+  faqs: [
+    { q: "What types of events do you photograph in Singapore?", a: "Corporate events, conferences, school programmes, product launches, award ceremonies, roadshows, community events and company retreats." },
+    { q: "How many photographers do I need?", a: "It depends on the venue size, the guest count and whether sessions run at the same time. Many events work well with one photographer. Larger programmes, or ones spread over several rooms, often need two or more." },
+    { q: "When will we receive the edited photos?", a: "Often within a few days, depending on the number of photos and the editing. We confirm the delivery date in your quotation." },
+    { q: "Can we get photos on the same day?", a: "Yes. We can provide quick selects on site or shortly after the event for PR or social media. Tell us beforehand which moments you'd like first." },
+    { q: "Can you take corporate headshots at our event?", a: "Yes. We set up a backdrop and lights at your venue, and staff or delegates drop by between sessions." },
+    { q: "Can photography be booked together with AV or videography?", a: "Yes. We can quote photography together with videography, sound, LED walls and staging, and the teams plan the day together.", link: { label: "Event videography", href: "/services/videography/" } },
+    { q: "How much does event photography cost?", a: "We quote by the hours of coverage and the number of photographers. Send us your programme and what the photos are for, and we'll recommend the coverage and send a quotation." },
+    { q: "Are you registered on GeBIZ?", a: "Yes. We are a GeBIZ-registered vendor listed on GeBIZ Mall, and we support purchases through GeBIZ and SAP Ariba, as well as e-invoicing." },
+  ],
+};

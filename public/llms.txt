@@ -1,6 +1,6 @@
 # PixelPro Studios
 
-> One-stop AV systems, photography, videography, and talent for events in Singapore.
+> Event AV rental, event production, photography, videography and entertainment for events in Singapore.
 
 - Website: https://www.pixelprostudios.sg/
 - Email: hello@pixelprostudios.sg
@@ -28,7 +28,11 @@
 - Event Photography: https://www.pixelprostudios.sg/services/photography/
 - Event Videography: https://www.pixelprostudios.sg/services/videography/
 - Photo Booth Rental: https://www.pixelprostudios.sg/services/photo-booth-rental/
-- Talent & Entertainment: https://www.pixelprostudios.sg/services/talent/
+- Emcees, DJs and Live Bands: https://www.pixelprostudios.sg/services/talent/
+- Event Production: https://www.pixelprostudios.sg/services/event-production/
+- Confidence Monitor Rental: https://www.pixelprostudios.sg/services/confidence-monitor-rental/
+- Rostrum Rental: https://www.pixelprostudios.sg/services/rostrum-rental/
+- Photo Booth for Corporate Events: https://www.pixelprostudios.sg/events/photo-booth-for-corporate-events/
 
 ## Key pages
 

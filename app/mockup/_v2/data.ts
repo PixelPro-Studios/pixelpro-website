@@ -14,7 +14,7 @@ export const allReviews = [
   { quote: "Super flexible.", who: "Reshan Sivasamy", context: "Event organiser, sound" },
 ];
 
-export type Project = { img: string; alt: string; pos?: string; tag?: string; spec: string[]; title: string; line: string };
+export type Project = { img: string; alt: string; pos?: string; low?: boolean; tag?: string; spec: string[]; title: string; line: string };
 
 // LED jobs from Jovin's write-ups (clients anonymous until PixelPro confirms names)
 export const LED_PROJECTS: Project[] = [

@@ -90,7 +90,7 @@ export default function ServiceV3({ c }: { c: ServiceV2Content }) {
             </div>
           </div>
           <div data-rv>
-            <PeekCarousel label={c.work.title} noun="project" items={c.work.projects.map((p) => ({ title: p.title, meta: p.tag, gear: p.spec, img: p.img, alt: p.alt, pos: p.pos, line: c.work.showLines ? p.line : undefined }))} />
+            <PeekCarousel label={c.work.title} noun="project" items={c.work.projects.map((p) => ({ title: p.title, meta: p.tag, gear: p.spec, img: p.img, alt: p.alt, pos: p.pos, low: p.low, line: c.work.showLines ? p.line : undefined }))} />
           </div>
         </div>
       </section>

@@ -106,7 +106,7 @@ export function useInView<T extends HTMLElement>(threshold = 0.4) {
 
 /* Peek carousel: the active card is wide, its neighbours show as slices. One pill holds the arrows and the count.
    Click a slice, swipe, or use the arrow keys. */
-export type PeekItem = { title: string; meta?: string; gear: string[]; img: string; alt: string; pos?: string; line?: string; href?: string; cta?: string; art?: boolean; bg?: string };
+export type PeekItem = { title: string; meta?: string; gear: string[]; img: string; alt: string; pos?: string; low?: boolean; line?: string; href?: string; cta?: string; art?: boolean; bg?: string };
 const D_CLASS: Record<string, string> = { "0": "d0", "1": "dp1", "-1": "dn1", "2": "dp2", "-2": "dn2", "3": "dp3", "-3": "dn3" };
 /* `fill`: with fewer than 5 items, repeat them so slices show on both sides (the count still shows the real number).
    `auto`: step by itself every `auto` ms while on screen; stops on hover or focus. */
@@ -161,7 +161,7 @@ export function PeekCarousel({ items, label, noun = "item", fill = false, auto =
           return (
             <article
               key={k}
-              className={`v3-card ${D_CLASS[String(c)]} ${wrapped ? "no-move" : ""} ${it.line ? "has-line" : ""}`}
+              className={`v3-card ${D_CLASS[String(c)]} ${wrapped ? "no-move" : ""} ${it.line ? "has-line" : ""} ${it.low ? "is-low" : ""}`}
               aria-roledescription="slide"
               aria-label={`${(k % real) + 1} of ${real}: ${it.title}`}
               aria-hidden={d !== 0}

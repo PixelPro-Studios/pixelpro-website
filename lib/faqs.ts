@@ -92,29 +92,6 @@ export const ledWallsFaqs: FaqItem[] = [
   },
 ];
 
-export const photographyFaqs: FaqItem[] = [
-  {
-    question: "What types of events do you photograph in Singapore?",
-    answer:
-      "We cover corporate events, conferences, school programmes, product launches, award ceremonies, and other professional gatherings that need clear, brand-ready imagery.",
-  },
-  {
-    question: "How many photographers do I need?",
-    answer:
-      "It depends on venue size, guest count, and simultaneous sessions. Many events work well with one photographer; larger programmes or multi-room agendas often benefit from two or more.",
-  },
-  {
-    question: "When will we receive the edited photos?",
-    answer:
-      "Turnaround depends on volume and editing scope. We confirm delivery timelines in your quotation and keep you updated if the brief includes rush delivery.",
-  },
-  {
-    question: "Can photography be booked together with AV or videography?",
-    answer:
-      "Yes. As a one-stop event partner, we can coordinate photography with sound, lighting, LED walls, and videography under a single production team.",
-  },
-];
-
 export const videographyFaqs: FaqItem[] = [
   {
     question: "Why hire a professional event videographer?",
