@@ -316,6 +316,7 @@
 
 /* setup: big specs and the to-scale picker */
 .v3-specs { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.v3-specs-wide { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); max-width: 960px; }
 .v3-spec-big { display: block; font-size: clamp(36px, 3.6vw, 52px); line-height: 1; font-weight: 500; letter-spacing: -0.06em; }
 .v3-spec-label { margin-top: 12px; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
 .v3-spec-text { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--mut); }

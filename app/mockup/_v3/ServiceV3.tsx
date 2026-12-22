@@ -443,7 +443,8 @@ function Setup({ s, tone, wa }: { s: NonNullable<ServiceV2Content["setup"]>; ton
   const [w, h] = p ? p.options[k] : [0, 0];
   return (
     <section id="setup" className={`v3-sheet ${tone}`} aria-labelledby="setup-h">
-      <div className="v3-wrap v3-two">
+      {/* no picker (sound page guest guide, 23 Dec): one wide column instead of an empty right half */}
+      <div className={p ? "v3-wrap v3-two" : "v3-wrap"}>
         <div data-rv>
           <h2 id="setup-h" className="v3-h2">
             {s.title}
@@ -452,7 +453,7 @@ function Setup({ s, tone, wa }: { s: NonNullable<ServiceV2Content["setup"]>; ton
             {s.intro}
           </p>
           {s.columns && (
-            <div className="v3-specs">
+            <div className={p ? "v3-specs" : "v3-specs v3-specs-wide"}>
               {s.columns.map((col) => (
                 <div key={col.big}>
                   <span className="v3-spec-big">{col.big}</span>

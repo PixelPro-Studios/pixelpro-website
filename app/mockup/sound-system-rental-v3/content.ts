@@ -55,6 +55,19 @@ export const c: ServiceV2Content = {
       ["With our sound engineer", "We set up, sound-check and run the sound during your event, then handle the tear-down. Most organisers choose this."],
     ],
   },
+  // 24 Dec 2026: guest-count guide from Lukas (WhatsApp): 0-150 = 2 speakers, 150-500 = 4, 500+ = 6 or more by venue;
+  // mics by number of people speaking; subwoofers only for live band, DJ, concerts, big parties (speakers are full-range).
+  setup: {
+    label: "Guests",
+    title: "How Many Speakers Do I Need?",
+    intro: "A typical guide by guest count. Our speakers are full-range, so they cover speeches and background music well on their own. We confirm the setup after we see your venue and programme.",
+    columns: [
+      { big: "2", label: "speakers · up to 150 guests", lines: ["Enough for most function rooms, talks and smaller dinners."] },
+      { big: "4", label: "speakers · 150 to 500 guests", lines: ["For ballrooms, school halls and larger dinners."] },
+      { big: "6+", label: "speakers · 500+ guests", lines: ["The number depends on the venue, so we look at your space first."] },
+    ],
+    note: "Microphones depend on how many people speak, not on guest count: one for each speaker, more for a panel. Add subwoofers for a live band, DJ or concert, where you want deeper bass.",
+  },
   included: {
     title: "Complete Sound System Rental & Technical Support",
     subtitle: "From Installation to Live Event Operation",
