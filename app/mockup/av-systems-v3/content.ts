@@ -17,7 +17,8 @@ export const c: ServiceV2Content = {
   kicker: "Professional Event AV Services · Singapore",
   h1: "AV Rental in Singapore",
   subhead: "Professional Audio, Visual & Event Production Solutions",
-  intro: "From corporate conferences and dinner and dances to concerts, exhibitions, roadshows and large-scale events, PixelPro Studios provides professional audiovisual equipment and technical production services tailored to your event.",
+  // 23 Dec 2026 (Rankr): first sentence now starts with the search term "AV rental in Singapore" (Edward Sturm rule).
+  intro: "AV rental in Singapore for corporate events and dinner and dances, from a single sound system to a full stage of LED walls, lighting and sound. PixelPro Studios provides the audiovisual equipment and the technical crew, tailored to your event.",
   intro2: "Our solutions include sound systems, LED walls, projectors, staging, lighting and media production, supported by experienced technical crews from installation through live event operation.",
   tagline: "Reliable Equipment · Experienced Technical Crew · Integrated AV Solutions",
   hero: { img: "/portfolio-jobs/event-av-planning_control-desk-beside-the-stage.webp", alt: "AV rental in Singapore: PixelPro's AV control desk beside the stage at an event", pos: "50% 45%" },
@@ -76,7 +77,9 @@ export const c: ServiceV2Content = {
       { title: "LED Wall Rental", copy: "Create impactful event visuals with our indoor and outdoor LED wall solutions. From presentations and stage backdrops to public screenings and exhibitions, our modular LED displays can be configured to suit different venues, viewing requirements and production layouts.", href: "/services/led-walls/", img: "/portfolio-jobs/led-wall-rental_5-5x3m-led-wall-mall-atrium.webp", alt: "5.5 m × 3 m PixelPro LED display above a stage in a mall atrium" },
       { title: "Projector & Screen Rental", copy: "We provide projection and screen solutions for presentations, seminars, conferences, exhibitions and screenings. Our team can recommend suitable projection equipment based on venue lighting, screen dimensions, viewing distance and audience requirements.", href: "/services/projector-rental/", img: "/portfolio-jobs/projector-rental_movie-screening-screen-and-projector.webp", alt: "Projector and screen rental: a big screen, PixelPro projector and speakers at a community movie screening in Tampines" }, // Jovin picked the Tampines Boulevard screening (25 Nov); IMG_2114
       { title: "Stage Rental", copy: "Our modular stage platforms offer flexible configurations for corporate functions, performances, ceremonies and community events. We provide stage installation, skirting and access steps, with configurations planned according to event requirements and venue conditions.", href: "/services/stage-rental/", img: "/portfolio-jobs/stage-rental_caregiving-week-mall-stage.webp", alt: "PixelPro modular stage with skirting set up in a mall for a community event" },
-      { title: "Stage & Event Lighting Rental", copy: "Enhance your event with professional lighting solutions for stage illumination, performances, presentations and ambience. Our equipment includes LED PAR fixtures, moving heads, outdoor-rated lighting and DMX control systems, supported by experienced lighting technicians.", href: "#quote", small: true },
+      { title: "Stage & Event Lighting Rental", copy: "Enhance your event with professional lighting solutions for stage illumination, performances, presentations and ambience. Our equipment includes LED PAR fixtures, moving heads, moving wash lights, haze and low fog machines, outdoor-rated lighting and DMX control systems, supported by experienced lighting technicians.", href: "#quote", small: true }, // moving wash, haze, low fog: Lukas 23 Dec
+      // Lukas 23 Dec: "put this screen up first". Text only: his reference photo must not be used.
+      { title: "Touchscreen Display Rental", copy: "Rent 50-inch interactive touchscreen displays for registration desks and brand activations. We deliver, set up and test them before your guests arrive.", href: "#quote", small: true },
     ],
   },
   included: {

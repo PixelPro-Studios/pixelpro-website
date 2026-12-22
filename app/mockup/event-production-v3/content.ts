@@ -51,7 +51,7 @@ export const c: ServiceV2Content = {
   h1: "Corporate Event Production Company in Singapore",
   subhead: "From the Site Visit to the Final Dismantling",
   intro: "Corporate event production in Singapore, from town halls to award nights, and the same team for school and public events. We plan the LED wall, sound, stage and lighting around your programme, then set up, test and run them on the day.",
-  intro2: "Everything comes on one quotation, with a dedicated technical lead overseeing the setup from planning to dismantling.",
+  intro2: "One team for your corporate audio visual production: everything comes on one quotation, with a dedicated technical lead overseeing the setup from planning to dismantling.",
   hero: { img: "/portfolio-jobs/event-production_crew-and-led-wall-at-marina-barrage.webp", alt: "Event production company in Singapore: the PixelPro crew in front of the outdoor LED wall at the National Day 2026 celebrations at Marina Barrage", pos: "50% 60%" },
   seeWorkLabel: "See events we've produced",
   why: {

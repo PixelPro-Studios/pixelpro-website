@@ -9,9 +9,10 @@ import { pageMetadata } from "@/lib/seo";
 import ServiceV3 from "@/app/mockup/_v3/ServiceV3";
 import { c } from "@/app/mockup/sound-system-rental-v3/content";
 
-const title = "Sound System Rental Singapore";
+// 23 Dec 2026 (Rankr): title + description add "PA" and "speakers" (page had 0 mentions); Google position #17 on 23 Dec.
+const title = "Sound System Rental Singapore | PA & Speakers, Set Up";
 const description =
-  "Sound system rental in Singapore: speakers, microphones and digital mixers, set up, sound-checked and run by our sound engineers.";
+  "Sound system rental in Singapore: PA systems, speakers and wireless mics, delivered, set up and sound-checked island-wide, with a sound engineer if you need one.";
 const path = "/services/sound-system-rental";
 
 export const metadata: Metadata = pageMetadata({

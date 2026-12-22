@@ -9,9 +9,10 @@ import JsonLd, {
 } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 
-const title = "AV Systems";
+// 23 Dec 2026 (Rankr): title, description and schema name aimed at "AV rental Singapore" (90 searches/month); was "AV Systems".
+const title = "AV Rental Singapore | Sound, LED Walls & Crew, Set Up";
 const description =
-  "Professional AV systems rental in Singapore — sound systems, stage lighting, projectors, and on-site technical support.";
+  "AV rental in Singapore: sound systems, LED walls, projectors, staging and lighting on one quotation, delivered, set up and tested by our technical crew.";
 const path = "/services/av-systems";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,7 +27,7 @@ export default function AVSystemsPage() {
     <>
       <JsonLd
         data={serviceJsonLd({
-          name: "AV Systems Rental Singapore",
+          name: "AV Rental Singapore",
           description,
           path,
         })}
@@ -35,7 +36,7 @@ export default function AVSystemsPage() {
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
-          { name: "AV Systems", path },
+          { name: "AV Rental", path },
         ])}
       />
       <JsonLd data={faqPageJsonLd(c.faqs.map((f) => ({ question: f.q, answer: f.a })))} />

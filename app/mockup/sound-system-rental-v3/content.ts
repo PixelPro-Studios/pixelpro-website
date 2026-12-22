@@ -15,9 +15,11 @@ export const c: ServiceV2Content = {
   wa: waLink("Hi PixelPro, I'd like a quote for a sound system (from your sound system rental page).\nDate: \nVenue: \nEvent name & type: \nNumber of rental days: \nNumber of guests: \nSpeeches, music or a live band: \nIndoor or outdoor: \nNeed operator on-site: Yes/No"),
   eyebrow: "Sound system rental · Singapore",
   h1: "Sound System Rental in Singapore",
-  subhead: "Professional Sound Reinforcement Solutions for Every Event",
-  intro: "PixelPro Studios provides professional sound reinforcement solutions for corporate events, conferences, live performances, roadshows and public gatherings.",
-  intro2: "Our services include loudspeakers, subwoofers, microphones, digital audio mixers and monitoring systems, with experienced sound engineers available for setup and live event operation.",
+  // 23 Dec 2026 (Rankr, Abel OK): first screen rewritten so it opens with the search term and says "PA system" and
+  // "speaker rental" (were 0 mentions; old opener was "professional sound reinforcement solutions", which nobody searches).
+  subhead: "PA System and Speaker Rental, Delivered and Set Up Island-Wide",
+  intro: "Sound system rental in Singapore for corporate events and school programmes, from a single PA system for speeches to full sound for a live band. We deliver, set up and sound-check it before your guests arrive, anywhere in Singapore.",
+  intro2: "Speaker rental, wireless microphones, digital mixers and stage monitors, with our sound engineers running the sound on the day, where on-site technical support is included.",
   // hero photo: PUB NDP folder (IMG_8394), the National Day crowd at Marina Barrage behind PixelPro's mixing case; Jovin asked for NDP first on LED (25 Nov)
   hero: { img: "/services-hero/sound-system-rental_ndp-marina-barrage-crowd.webp", alt: "Sound system rental in Singapore: PixelPro mixing case in front of the National Day 2026 crowd at Marina Barrage", pos: "50% 70%" },
   seeWorkLabel: "See our sound work",
@@ -40,12 +42,17 @@ export const c: ServiceV2Content = {
       { img: "/portfolio-jobs/school-sound-system-rental_outdoor-orientation-speakers.webp", alt: "PixelPro outdoor speakers set up around a fountain plaza for a school orientation", tag: "School · Outdoor", spec: ["8 outdoor speakers", "Generator, LEW and permits"], title: "A school orientation at a fountain plaza", line: "Deployed eight outdoor loudspeakers around a circular fountain plaza, so students on every side could hear the music, announcements and school cheers at a junior college orientation finale. We arranged the generator, power distribution, LEW certification and permit support, and coordinated with venue management on installation." },
     ],
   },
-  story: {
-    title: "Crystal-clear sound for every occasion.",
+  // 23 Dec 2026 (Rankr): the general "Crystal-clear sound" story block was replaced by this two-option block, so
+  // "equipment only or with our engineer" is said once and clearly (it was spread over 3 places).
+  // Delivery for equipment-only is not claimed until Lukas confirms it.
+  compare: {
+    title: "Equipment Only, or With Our Sound Engineer",
     paragraphs: [
-      "Deliver exceptional audio experiences with professional sound systems tailored to your event's scale, venue and requirements.",
-      "From corporate presentations and conferences to live performances and outdoor events, we provide quality speakers, microphones, digital mixing systems and experienced sound engineers to ensure every word and performance is heard clearly.",
-      "Every setup is planned around your room, guest count and programme, so speeches stay clear and music sounds even from the front table to the back row.",
+      "Choose how much help you need. Both options use the same speakers, microphones and mixers, planned around your room, guest count and programme.",
+    ],
+    points: [
+      ["Equipment only", "Rent a PA system or speakers at a fixed equipment rate. Best if you have your own technician."],
+      ["With our sound engineer", "We set up, sound-check and run the sound during your event, then handle the tear-down. Most organisers choose this."],
     ],
   },
   included: {
@@ -116,7 +123,7 @@ export const c: ServiceV2Content = {
     { q: "How much does sound system rental cost?", a: "We quote per event, because the price depends on your guest count and room, whether it's speeches or live music, how many mics you need, the number of rental days and venue access. Send us your event details and we'll reply with a setup and a quotation." },
     { q: "How much sound do I need?", a: "It depends on your guest count, the room, and whether it's speeches or live music. Speeches need speakers, handheld or rostrum mics and a mixer. Panels need more wireless mics, kept clear with an antenna system. Live bands need instrument mics, stage monitors and subwoofers. Big outdoor spaces need speakers spread around the space, not only at the front. Send us your venue, guest count and programme and we'll recommend a setup." },
     { q: "I'm not technical. What do I need to do?", a: "Tell us your programme: who speaks when, any music or performances, and how many mics you need. Our sound engineer sets up, sound-checks and runs it with you on the day." },
-    { q: "Can I rent just the speakers?", a: "Yes. Equipment-only rental is available at a fixed equipment rate. Most organisers add our sound engineer, who sets up, sound-checks and runs it on the day." },
+    { q: "Can I rent just the speakers?", a: "Yes. Speaker rental on its own (equipment only) is available at a fixed equipment rate. Most organisers add our sound engineer, who sets up, sound-checks and runs it on the day." },
     { q: "Can you handle a live band?", a: "Yes. Our digital mixers and stagebox handle larger input counts for bands, with instrument mics, stage monitors and wireless mics for singers and hosts." },
     { q: "Can you provide a rostrum for the speeches?", a: "Yes. Our crew sets up the rostrum with a microphone and sound-checks it before guests arrive.", link: { label: "Rostrum rental", href: "/services/rostrum-rental/" } },
     { q: "Can the speaker see their slides from the stage?", a: "Yes. We can place a confidence monitor at the front of the stage, facing the speaker, with their slides, notes or a countdown on it.", link: { label: "Confidence monitor rental", href: "/services/confidence-monitor-rental/" } },
@@ -125,6 +132,6 @@ export const c: ServiceV2Content = {
     { q: "Can you work with the venue's own AV team?", a: "Yes. We can liaise with the venue's vendor or technician so everything works together on the day." },
     { q: "How far in advance should I book?", a: "At least two to four weeks ahead for standard events, and earlier for peak seasons. We also take urgent requests: our WhatsApp is available 24/7, or give us a call.", link: { label: "Last-minute sound system rental", href: "/events/last-minute-sound-system-rental/" } },
     { q: "Are you registered on GeBIZ?", a: "Yes. We are a GeBIZ-registered vendor listed on GeBIZ Mall, and we support purchases through GeBIZ and SAP Ariba, as well as e-invoicing." },
-    { q: "Do you cover all of Singapore?", a: "Yes, island-wide. We deliver, set up and sound-check, and manage the dismantling after your event." },
+    { q: "Do you deliver and set up island-wide?", a: "Yes, anywhere in Singapore. We deliver, set up and sound-check, and manage the dismantling after your event." },
   ],
 };
