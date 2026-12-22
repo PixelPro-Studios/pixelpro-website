@@ -19,7 +19,7 @@ export const c: ServiceV2Content = {
   // "speaker rental" (were 0 mentions; old opener was "professional sound reinforcement solutions", which nobody searches).
   subhead: "PA System and Speaker Rental, Delivered and Set Up Island-Wide",
   intro: "Sound system rental in Singapore for corporate events and school programmes, from a single PA system for speeches to full sound for a live band. We deliver, set up and sound-check it before your guests arrive, anywhere in Singapore.",
-  intro2: "Speaker rental, wireless microphones, digital mixers and stage monitors, with our sound engineers running the sound on the day, where on-site technical support is included.",
+  intro2: "Audio system rental with speakers, wireless microphones, digital mixers and stage monitors, with our sound engineers running the sound on the day, where on-site technical support is included.",
   // hero photo: PUB NDP folder (IMG_8394), the National Day crowd at Marina Barrage behind PixelPro's mixing case; Jovin asked for NDP first on LED (25 Nov)
   hero: { img: "/services-hero/sound-system-rental_ndp-marina-barrage-crowd.webp", alt: "Sound system rental in Singapore: PixelPro mixing case in front of the National Day 2026 crowd at Marina Barrage", pos: "50% 70%" },
   seeWorkLabel: "See our sound work",
@@ -54,13 +54,14 @@ export const c: ServiceV2Content = {
       ["Equipment only", "Rent a PA system or speakers at a fixed equipment rate. Best if you have your own technician."],
       ["With our sound engineer", "We set up, sound-check and run the sound during your event, then handle the tear-down. Most organisers choose this."],
     ],
+    link: { label: "Need screens and lighting too? See AV rental", href: "/services/av-systems/" },
   },
   // 24 Dec 2026: guest-count guide from Lukas (WhatsApp): 0-150 = 2 speakers, 150-500 = 4, 500+ = 6 or more by venue;
   // mics by number of people speaking; subwoofers only for live band, DJ, concerts, big parties (speakers are full-range).
   setup: {
     label: "Guests",
     title: "How Many Speakers Do I Need?",
-    intro: "A typical guide by guest count. Our speakers are full-range, so they cover speeches and background music well on their own. We confirm the setup after we see your venue and programme.",
+    intro: "Typically, you need 2 speakers for up to 150 guests (pax), 4 speakers for 150 to 500 guests, and 6 or more above 500. Our speakers are full-range, so they cover speeches and background music well on their own. We confirm the setup after we see your venue and programme.",
     columns: [
       { big: "2", label: "speakers · up to 150 guests", lines: ["Enough for most function rooms, talks and smaller dinners."] },
       { big: "4", label: "speakers · 150 to 500 guests", lines: ["For ballrooms, school halls and larger dinners."] },
@@ -134,7 +135,7 @@ export const c: ServiceV2Content = {
   faqTitle: "Sound system rental questions",
   faqs: [
     { q: "How much does sound system rental cost?", a: "We quote per event, because the price depends on your guest count and room, whether it's speeches or live music, how many mics you need, the number of rental days and venue access. Send us your event details and we'll reply with a setup and a quotation." },
-    { q: "How much sound do I need?", a: "It depends on your guest count, the room, and whether it's speeches or live music. Speeches need speakers, handheld or rostrum mics and a mixer. Panels need more wireless mics, kept clear with an antenna system. Live bands need instrument mics, stage monitors and subwoofers. Big outdoor spaces need speakers spread around the space, not only at the front. Send us your venue, guest count and programme and we'll recommend a setup." },
+    { q: "How many speakers do I need for my guest count?", a: "Typically 2 speakers for up to 150 guests (pax), 4 speakers for 150 to 500 guests, and 6 or more above 500, depending on the venue. Microphones depend on how many people speak, not on guest count. Speeches need speakers, handheld or rostrum mics and a mixer. Panels need more wireless mics, kept clear with an antenna system. Live bands need instrument mics, stage monitors and subwoofers. Big outdoor spaces need speakers spread around the space, not only at the front. Send us your venue, guest count and programme and we'll recommend a setup." },
     { q: "I'm not technical. What do I need to do?", a: "Tell us your programme: who speaks when, any music or performances, and how many mics you need. Our sound engineer sets up, sound-checks and runs it with you on the day." },
     { q: "Can I rent just the speakers?", a: "Yes. Speaker rental on its own (equipment only) is available at a fixed equipment rate. Most organisers add our sound engineer, who sets up, sound-checks and runs it on the day." },
     { q: "Can you handle a live band?", a: "Yes. Our digital mixers and stagebox handle larger input counts for bands, with instrument mics, stage monitors and wireless mics for singers and hosts." },

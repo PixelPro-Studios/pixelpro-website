@@ -16,7 +16,7 @@ export const c: ServiceV2Content = {
   eyebrow: "Professional Event AV Services · Singapore",
   kicker: "Professional Event AV Services · Singapore",
   h1: "AV Rental in Singapore",
-  subhead: "Professional Audio, Visual & Event Production Solutions",
+  subhead: "AV Equipment Rental, Delivered, Set Up and Tested", // 24 Dec 2026 (Rankr): was "Professional Audio, Visual & Event Production Solutions"
   // 23 Dec 2026 (Rankr): first sentence now starts with the search term "AV rental in Singapore" (Edward Sturm rule).
   intro: "AV rental in Singapore for corporate events and dinner and dances, from a single sound system to a full stage of LED walls, lighting and sound. PixelPro Studios provides the audiovisual equipment and the technical crew, tailored to your event.",
   intro2: "Our solutions include sound systems, LED walls, projectors, staging, lighting and media production, supported by experienced technical crews from installation through live event operation.",
