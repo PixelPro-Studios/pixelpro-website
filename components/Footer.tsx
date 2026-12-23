@@ -53,6 +53,59 @@ const AnimatedPixelBackground = ({ isVisible }: { isVisible: boolean }) => {
   );
 };
 
+// Every live page, grouped. Add new service/event pages here so they get a link from every page.
+const footerColumns: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Equipment rental",
+    links: [
+      { label: "AV Rental", href: "/services/av-systems/" },
+      { label: "LED Wall Rental", href: "/services/led-walls/" },
+      { label: "Sound System Rental", href: "/services/sound-system-rental/" },
+      { label: "Stage Lighting Rental", href: "/services/stage-lighting-rental/" },
+      { label: "Stage Rental", href: "/services/stage-rental/" },
+      { label: "Projector Rental", href: "/services/projector-rental/" },
+      { label: "Rostrum Rental", href: "/services/rostrum-rental/" },
+      { label: "Confidence Monitor Rental", href: "/services/confidence-monitor-rental/" },
+      { label: "Photo Booth Rental", href: "/services/photo-booth-rental/" },
+    ],
+  },
+  {
+    title: "Event services",
+    links: [
+      { label: "Event Production", href: "/services/event-production/" },
+      { label: "Event Photography", href: "/services/photography/" },
+      { label: "Event Videography", href: "/services/videography/" },
+      { label: "Emcees, DJs & Bands", href: "/services/talent/" },
+      { label: "Event Layout Planner", href: "/tools/event-layout-planner/" },
+      { label: "All Services", href: "/services/" },
+    ],
+  },
+  {
+    title: "By event",
+    links: [
+      { label: "Chinese New Year Event AV", href: "/events/cny-event-av/" },
+      { label: "Dinner and Dance AV", href: "/events/dinner-and-dance-av/" },
+      { label: "Town Hall Sound System", href: "/events/town-hall-sound-system/" },
+      { label: "Speech Day Sound System", href: "/events/speech-day-sound-system/" },
+      { label: "School Hall Sound System", href: "/events/school-hall-sound-system/" },
+      { label: "LED Wall for Graduation", href: "/events/led-wall-rental-for-graduation/" },
+      { label: "Roadshow LED Screen", href: "/events/roadshow-led-screen-rental/" },
+      { label: "Corporate Event Photo Booth", href: "/events/photo-booth-for-corporate-events/" },
+      { label: "Last-Minute Sound System", href: "/events/last-minute-sound-system-rental/" },
+    ],
+  },
+  {
+    title: "PixelPro",
+    links: [
+      { label: "About", href: "/about/" },
+      { label: "Portfolio", href: "/portfolio/" },
+      { label: "Blog", href: "/blog/" },
+      { label: "Promotions", href: "/promotions/" },
+      { label: "Contact", href: "/contact/" },
+    ],
+  },
+];
+
 export default function Footer() {
   const [isVisible, setIsVisible] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
@@ -88,69 +141,35 @@ export default function Footer() {
       <AnimatedPixelBackground isVisible={isVisible} />
       <div className="relative max-w-7xl mx-auto px-4 md:px-8 py-8 z-10">
         <div className="bg-brand-black/90 rounded-3xl p-8 md:p-10 border border-white/5 backdrop-blur-sm">
+          {/* Site links: every service, event and company page, grouped */}
+          <nav aria-label="Footer" className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 pb-8 mb-8 border-b border-white/10">
+            {footerColumns.map((col) => (
+              <div key={col.title}>
+                <p className="text-brand-off-white text-xs font-semibold uppercase tracking-[0.14em] mb-3">
+                  {col.title}
+                </p>
+                <ul className="space-y-2">
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="text-brand-off-white/70 hover:text-brand-off-white text-sm transition-colors">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8">
             {/* Left Side - Copyright and Legal */}
             <div className="text-center md:text-left flex-1">
               <p className="text-brand-off-white/90 text-sm mb-1">
-                Copyright © {new Date().getFullYear()} PixelPro Studios Pte. Ltd.
-              </p>
-              <p className="text-brand-off-white/90 text-sm mb-2">
-                All Rights Reserved.
+                Copyright © {new Date().getFullYear()} PixelPro Studios Pte. Ltd. All Rights Reserved.
               </p>
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1 text-brand-off-white/90 text-sm">
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/services/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    Services
-                  </Link>
-                </motion.div>
+                <Link href="/terms/" className="hover:text-brand-off-white transition-colors">Terms</Link>
                 <span>|</span>
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/portfolio/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    Portfolio
-                  </Link>
-                </motion.div>
-                <span>|</span>
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/tools/event-layout-planner/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    Event Planner
-                  </Link>
-                </motion.div>
-                <span>|</span>
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/about/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    About
-                  </Link>
-                </motion.div>
-                <span>|</span>
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/blog/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    Blog
-                  </Link>
-                </motion.div>
-                <span>|</span>
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/promotions/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    Promotions
-                  </Link>
-                </motion.div>
-                <span>|</span>
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/contact/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    Contact
-                  </Link>
-                </motion.div>
-                <span>|</span>
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/terms/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    Terms
-                  </Link>
-                </motion.div>
-                <span>|</span>
-                <motion.div whileTap={{ y: 2, scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Link href="/privacy/" className="hover:text-brand-off-white transition-colors cursor-pointer">
-                    Privacy
-                  </Link>
-                </motion.div>
+                <Link href="/privacy/" className="hover:text-brand-off-white transition-colors">Privacy</Link>
               </div>
               <p className="text-brand-off-white/90 text-sm mt-2">
                 <a href="tel:+6588605489" className="hover:text-brand-off-white transition-colors">
