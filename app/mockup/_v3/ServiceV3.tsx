@@ -26,8 +26,12 @@ export default function ServiceV3({ c }: { c: ServiceV2Content }) {
 
       {/* 1. Hero: the service photo as a dim backdrop, text centred */}
       <header id="top" className="v3-hero v3-hero-photo">
-        <div className="v3-hero-bg">
+        <div className={c.hero.video ? "v3-hero-bg v3-hero-has-video" : "v3-hero-bg"}>
           <Image src={c.hero.img} alt={c.hero.alt} fill priority quality={70} sizes="100vw" className="v3-cover v3-photo" style={{ objectPosition: c.hero.pos ?? "50% 40%" }} />
+          {/* optional muted loop (stage lighting page, 24 Dec): the photo above is its poster and the LCP image */}
+          {c.hero.video && (
+            <video className="v3-cover v3-photo v3-hero-video" src={c.hero.video} poster={c.hero.img} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" style={{ objectPosition: c.hero.pos ?? "50% 40%" }} />
+          )}
         </div>
         <div className="v3-hero-in">
           <Badge />

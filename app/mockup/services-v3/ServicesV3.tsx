@@ -26,6 +26,7 @@ const SERVICES = [
   { name: "Event Production", p: "The screens, sound, stage and crew for your event, planned together on one quotation.", img: "/portfolio-jobs/event-production_crew-at-the-control-desk-in-a-mall.webp", alt: "PixelPro crew at the control desk beside a stage in a mall", href: "/services/event-production/" },
   { name: "Confidence Monitor Rental", p: "Slides, notes or a countdown facing your speaker, so they can keep their eyes on the audience.", img: "/portfolio-jobs/confidence-monitor_countdown-on-a-pitch-stage.webp", alt: "A presenter on stage at a pitch day with a countdown on the LED wall", href: "/services/confidence-monitor-rental/" },
   { name: "Rostrum Rental", p: "A rostrum for your speakers, set up with a microphone and sound-checked before guests arrive.", img: "/portfolio-jobs/rostrum-rental_black-rostrum-with-a-gooseneck-mic.webp", alt: "A black rostrum with a microphone on a red-carpeted PixelPro stage", href: "/services/rostrum-rental/" },
+  { name: "Stage Lighting Rental", p: "Moving heads, wash lights, haze and low fog, set to your programme and tested before guests arrive.", img: "/portfolio-jobs/stage-lighting-rental_school-hall-stage-in-coloured-wash-light.webp", alt: "A school hall stage with purple and green wash light on the walls", href: "/services/stage-lighting-rental/" },
 ];
 
 

@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/event-production", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/confidence-monitor-rental", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/rostrum-rental", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/services/stage-lighting-rental", changeFrequency: "monthly", priority: 0.8 },
     { path: "/events/photo-booth-for-corporate-events", changeFrequency: "monthly", priority: 0.8 },
     { path: "/events/cny-event-av", changeFrequency: "monthly", priority: 0.8 },
     { path: "/events/dinner-and-dance-av", changeFrequency: "monthly", priority: 0.8 },

@@ -15,7 +15,7 @@ export type ServiceV2Content = {
   eyebrow: string;
   h1: string;
   intro: string;
-  hero: { img: string; alt: string; pos?: string };
+  hero: { img: string; alt: string; pos?: string; video?: string }; // video: muted loop over the photo (Design 2 only; the photo stays as poster + LCP)
   seeWorkLabel: string;
   work: { title: string; projects: Project[]; showLines?: boolean };
   setup?: {
