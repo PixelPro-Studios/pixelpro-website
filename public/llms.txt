@@ -1,39 +1,68 @@
 # PixelPro Studios
 
-> Event AV rental, event production, photography, videography and entertainment for events in Singapore.
+> PixelPro Studios is a Singapore event AV company that has run 500+ events since 2019 and served 100+ schools and government agencies. It rents and runs LED walls, sound systems, stage lighting, stages and projectors, and provides event photography, videography and entertainment, with its own equipment and a crew of 40+.
 
 - Website: https://www.pixelprostudios.sg/
+- About: https://www.pixelprostudios.sg/about/
 - Email: hello@pixelprostudios.sg
-- Phone / WhatsApp: +65 8860 5489
+- Phone / WhatsApp: +65 8860 5489 (WhatsApp replies usually within an hour, 9am–10pm)
 - Hours: Monday–Sunday, 9am–10pm
-- Service area: Singapore (service-area business; no public street address)
-- UEN: 202340399H
+- Address: 9002 Tampines Street 93, #02-50, Singapore 528836 (Tampines Industrial Park A)
+- Service area: all of Singapore (delivery and setup island-wide)
+- Company: PixelPro Studios Pte. Ltd., UEN 202340399H
 - GeBIZ: Singapore Government registered supplier
+- Safety: bizSAFE Level 3
 
-## Services
+## About PixelPro Studios
+
+- Started: 2019, in Singapore.
+- Track record: 500+ events; 100+ schools and government agencies served.
+- Team: 40+ crew, full-time and freelance.
+- Equipment: all LED walls, sound systems and lighting are owned and maintained in house, so the same team checks the equipment and sets it up on site.
+- Clients include: Ministry of Education Singapore, PUB, Land Transport Authority, People's Association, Singapore Airlines, Mediacorp, Universal Studios Singapore, Nanyang Technological University, Singapore Management University, Singapore University of Technology and Design, Victoria Junior College and Nanyang Junior College.
+- Recent work: PUB's National Day celebration at Marina Barrage (9 August 2026): outdoor LED wall, sound across more than 100 metres of waterfront, stage lighting and a free public photo booth.
+- Ways to work with PixelPro: rent the equipment (delivered, set up and tested), have the crew run the event for you, or bring PixelPro in as the AV team for an event agency.
+- Safety and insurance: bizSAFE Level 3; event-specific public liability insurance when the event needs it; a Professional Engineer (PE) endorses structures and a Licensed Electrical Worker (LEW) endorses electrical work when needed.
+- Google rating: 5.0.
+
+## Who PixelPro Studios is for
+
+- Schools and MOE: speech days and graduations.
+- Government agencies and community organisers: national day celebrations and mall roadshows; GeBIZ registered.
+- Companies: conferences and dinner and dances.
+- Event agencies that need an AV team to work to their plan and their client's brand.
+
+## Equipment rental
 
 - AV Rental (sound, LED walls, projectors, staging, stage lighting and 50-inch touchscreen displays on one quotation, delivered, set up and tested by our crew): https://www.pixelprostudios.sg/services/av-systems/
-- LED Wall Rental: https://www.pixelprostudios.sg/services/led-walls/
+- LED Wall Rental (indoor and outdoor LED walls, delivered, set up and tested by our crew): https://www.pixelprostudios.sg/services/led-walls/
 - Sound System Rental (PA system, speaker and audio system rental, delivered and set up island-wide; equipment only, or with our sound engineer): https://www.pixelprostudios.sg/services/sound-system-rental/
-- Stage Rental: https://www.pixelprostudios.sg/services/stage-rental/
-- Projector and Screen Rental: https://www.pixelprostudios.sg/services/projector-rental/
+- Stage Lighting Rental (moving heads, wash lights, uplights, haze and low fog, set up and run by our lighting technicians): https://www.pixelprostudios.sg/services/stage-lighting-rental/
+- Stage Rental (stage platforms with steps and skirting, built before your event): https://www.pixelprostudios.sg/services/stage-rental/
+- Projector and Screen Rental (high-brightness projectors and large screens for indoor and outdoor use): https://www.pixelprostudios.sg/services/projector-rental/
+- Rostrum Rental (lectern and podium with a microphone, for speeches and award nights): https://www.pixelprostudios.sg/services/rostrum-rental/
+- Confidence Monitor Rental (a screen facing the speaker that shows the slides and a countdown timer): https://www.pixelprostudios.sg/services/confidence-monitor-rental/
+- Photo Booth Rental (instant prints, custom backdrops): https://www.pixelprostudios.sg/services/photo-booth-rental/
+
+## Event services
+
+- Corporate Event Production (corporate audio visual production, one team and one quotation): https://www.pixelprostudios.sg/services/event-production/
+- Event Photography (corporate event photographers, edited photos delivered after the event): https://www.pixelprostudios.sg/services/photography/
+- Event Videography (event coverage, highlight videos and video production): https://www.pixelprostudios.sg/services/videography/
+- Emcees, DJs and Live Bands (corporate and dinner and dance emcees, DJs, bands): https://www.pixelprostudios.sg/services/talent/
+- Event Layout Planner (free tool to plan an event setup in 3D): https://www.pixelprostudios.sg/tools/event-layout-planner/
+
+## By event
+
 - Chinese New Year Event AV: https://www.pixelprostudios.sg/events/cny-event-av/
 - Dinner and Dance AV: https://www.pixelprostudios.sg/events/dinner-and-dance-av/
 - Town Hall Sound System Rental: https://www.pixelprostudios.sg/events/town-hall-sound-system/
 - Speech Day Sound System Rental: https://www.pixelprostudios.sg/events/speech-day-sound-system/
-- Roadshow LED Screen Rental: https://www.pixelprostudios.sg/events/roadshow-led-screen-rental/
-- Last-Minute Sound System Rental: https://www.pixelprostudios.sg/events/last-minute-sound-system-rental/
-- School Hall Sound System Rental: https://www.pixelprostudios.sg/events/school-hall-sound-system/
-- LED Wall Rental for Graduation: https://www.pixelprostudios.sg/events/led-wall-rental-for-graduation/
-- Event Photography: https://www.pixelprostudios.sg/services/photography/
-- Event Videography: https://www.pixelprostudios.sg/services/videography/
-- Photo Booth Rental: https://www.pixelprostudios.sg/services/photo-booth-rental/
-- Emcees, DJs and Live Bands: https://www.pixelprostudios.sg/services/talent/
-- Corporate Event Production (corporate audio visual production, one team and one quotation): https://www.pixelprostudios.sg/services/event-production/
-- Confidence Monitor Rental: https://www.pixelprostudios.sg/services/confidence-monitor-rental/
-- Rostrum Rental: https://www.pixelprostudios.sg/services/rostrum-rental/
-- Stage Lighting Rental (moving heads, wash lights, uplights, haze and low fog, set up and run by our lighting technicians): https://www.pixelprostudios.sg/services/stage-lighting-rental/
-- Photo Booth for Corporate Events: https://www.pixelprostudios.sg/events/photo-booth-for-corporate-events/
+- School Hall Sound System Rental (school concerts and performances): https://www.pixelprostudios.sg/events/school-hall-sound-system/
+- LED Wall Rental for Graduation (school halls): https://www.pixelprostudios.sg/events/led-wall-rental-for-graduation/
+- Roadshow LED Screen Rental (malls and outdoor): https://www.pixelprostudios.sg/events/roadshow-led-screen-rental/
+- Photo Booth for Corporate Events (logo prints): https://www.pixelprostudios.sg/events/photo-booth-for-corporate-events/
+- Last-Minute Sound System Rental (urgent bookings): https://www.pixelprostudios.sg/events/last-minute-sound-system-rental/
 
 ## Quick answers
 
@@ -61,10 +90,6 @@
 - Blog: https://www.pixelprostudios.sg/blog/
 - Promotions: https://www.pixelprostudios.sg/promotions/
 - Contact: https://www.pixelprostudios.sg/contact/
-
-## About
-
-PixelPro Studios Pte. Ltd. is a Singapore event production company founded in 2019. We help organisers deliver reliable live experiences and reusable media — from corporate conferences and school programmes to brand activations.
 
 ## Optional
 

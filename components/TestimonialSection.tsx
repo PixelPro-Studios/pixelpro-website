@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 
-const testimonials = [
+export const testimonials = [
   {
     id: 1,
     text: "We were genuinely so pleased with the outcome. Everything fell into place seamlessly with PixelPro Studios. Every scenario was carefully thought through and handled, which gave us complete peace of mind throughout the process. They showed up prepared, paid attention to every detail, and delivered far beyond expectations.",

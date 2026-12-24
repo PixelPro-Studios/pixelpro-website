@@ -29,6 +29,14 @@ export function organizationJsonLd() {
     description: organization.description,
     email: organization.email,
     telephone: organization.phone,
+    foundingDate: "2019",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "9002 Tampines Street 93, #02-50",
+      addressLocality: "Singapore",
+      postalCode: "528836",
+      addressCountry: "SG",
+    },
     areaServed: {
       "@type": "Country",
       name: organization.areaServed,
