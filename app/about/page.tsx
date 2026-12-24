@@ -7,7 +7,7 @@ import { pageMetadata, absoluteUrl, organization } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About PixelPro Studios | Event AV Company Singapore Since 2019",
   description:
-    "PixelPro Studios is an event AV company in Singapore since 2019: 500+ events, 100+ schools and government agencies, 40+ crew, and our own LED walls, sound and lighting.",
+    "PixelPro Studios is an event AV company in Singapore since 2019: 500+ events, 100+ schools and government agencies, a team of 40+ people and our own LED walls, sound and lighting.",
   path: "/about",
   ogImage: "/portfolio-jobs/event-production_crew-and-led-wall-at-marina-barrage.webp",
 });

@@ -63,7 +63,7 @@ const WHATSAPP =
 const stats = [
   { value: "500+", label: "Events since 2019" },
   { value: "100+", label: "Schools and government agencies served" },
-  { value: "40+", label: "Crew, full-time and freelance" },
+  { value: "40+", label: "People in our team, full-time and freelance" },
   { value: "In-house", label: "All equipment owned and maintained by us" },
 ];
 
@@ -184,7 +184,7 @@ export default function AboutPage() {
               PixelPro Studios is a Singapore event AV company that has run 500+ events since 2019 and
               served 100+ schools and government agencies. We provide LED walls, sound systems, stage
               lighting, stages, photography, videography and entertainment, with our own equipment and a
-              crew of 40+.
+              team of 40+ people.
             </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs md:text-sm text-brand-off-white/90 mb-6 md:mb-8">
               {["Rated 5.0 on Google", "GeBIZ registered", "bizSAFE Level 3"].map((t) => (
@@ -226,7 +226,7 @@ export default function AboutPage() {
           <div className="space-y-4 md:space-y-5 text-[15px] md:text-lg font-light text-brand-off-white/90 leading-relaxed">
             <p>
               PixelPro Studios started in 2019 and has since run more than 500 events. Today we are a team
-              of 40+ full-time and freelance crew, based in Tampines.
+              of 40+ people, full-time and freelance, based in Tampines.
             </p>
             <p>
               We own every LED wall, speaker and light we bring, and we maintain it ourselves. The people
